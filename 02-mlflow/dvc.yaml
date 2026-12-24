@@ -1,0 +1,16 @@
+stages:
+  fit:
+    cmd: python -m src.train
+    deps:
+      - raw
+      - src/train.py
+      - src/detector.py
+    params:
+      - shots
+      - quantile
+    outs:
+      - bundle
+      - manifest.json
+    metrics:
+      - metrics.json:
+          cache: false
