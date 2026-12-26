@@ -21,9 +21,9 @@ def main() -> None:
     if args.limit < 50:
         parser.error("Use --limit >= 50 to satisfy the minimum reference sample size.")
 
-    root = Path("raw")
+    root = Path("data/raw")
     if root.exists():
-        parser.error("raw/ already exists. Remove it or use a clean workspace to avoid mixing snapshots.")
+        parser.error("data/raw/ already exists. Remove it or use a clean workspace to avoid mixing snapshots.")
 
     rng = random.Random(7)
     for split in SPLITS:

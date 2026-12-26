@@ -21,6 +21,27 @@ Khi các thao tác đã quen thuộc, cung cấp sẵn chương trình hoàn ch�
 
 Giữ một bản triển khai cho các bước đọc ảnh, trích xuất đặc trưng, xây dựng prototype, tính điểm và đánh giá. Notebook có thể lặp lại vài dòng gọi API MLflow để minh họa. Không sao chép toàn bộ pipeline vào từng Notebook hoặc tạo thêm thư mục chỉ vì bài viết có mục con.
 
+### Quy ước cho README và Notebook
+
+- Viết toàn bộ README và Notebook bằng tiếng Anh, kể cả tiêu đề, Markdown, chú thích trong code, thông báo hiển thị và nhãn biểu đồ.
+- README tập trung vào cách thiết lập, chạy, kiểm tra kết quả và xử lý lỗi thường gặp. Đặt hướng dẫn chuyển từ Notebook sang CLI tại đây để tránh lặp lại trong Notebook.
+- Trong Notebook, chỉ dùng Markdown để giải thích mục đích của cell, thao tác cần làm hoặc cách đọc kết quả. Kết thúc ở bước kiểm chứng cuối cùng. Bỏ các đoạn tổng kết, nhắc lại nội dung vừa chạy hoặc giới thiệu bài tiếp theo.
+
+### Quy ước trình bày kết quả thực hành
+
+- Ưu tiên bảng khi người đọc cần tra cứu hoặc so sánh số liệu. Dùng bảng cho kết quả từng cấu hình, đánh giá cuối cùng, ma trận nhầm lẫn và đối chiếu Run tái lập. Đặt lệnh và đầu ra terminal trong khối mã.
+- Chỉ chụp màn hình khi cần chỉ vị trí, thao tác hoặc cách đọc giao diện. Gom các bước trên cùng một màn hình vào một ảnh, đánh số và khoanh vùng cần chú ý. Giữ chữ dễ đọc, cùng giao diện và mức thu phóng. Tránh chụp lại bảng số liệu đã có trong bài.
+- Lưu tất cả ảnh chụp trong `02-mlflow/docs/assets/screenshots/`, không chia thư mục con. Đặt tên theo nội dung để có thể đổi thứ tự bài viết. Chọn ảnh và số liệu từ cùng một lượt chạy đã kiểm chứng.
+
+Phần 2 dự kiến dùng 3–4 ảnh. Nếu một khung hình thể hiện rõ cả chi tiết Run và cây artifact, gộp hai ảnh vào `tracking-run-details.png`.
+
+| Tệp | Nội dung cần chỉ trên giao diện |
+|---|---|
+| `tracking-ui-overview.png` | Vị trí Experiment, danh sách Run và trạng thái. |
+| `tracking-run-details.png` | Run ID, nơi xem Parameters, Metrics, Tags và Datasets. |
+| `tracking-run-artifacts.png` | Cây tệp, thư mục `bundle/` và nơi mở tệp của Run. |
+| `experiment-comparison.png` | Bộ lọc theo `sweep_id`, cách chọn ba Run và mở chế độ so sánh. Bỏ ảnh nếu chỉ hiển thị số liệu. |
+
 ## 3. Hình thức thực hành theo từng mục
 
 | Mục | Hình thức | Học viên chạy và quan sát gì? |
@@ -64,3 +85,4 @@ Khi sang mục 2.3, dùng lại chức năng logging. Tập trung giải thích 
 4. Kiểm tra CLI từ đúng thư mục ghi trong README. Nêu rõ đầu vào cần có, nơi lưu kết quả và hành vi khi chạy lại.
 5. Dùng kết quả đã kiểm chứng để hoàn thiện bản nháp, hình minh họa và hướng dẫn đọc kết quả. Gắn nhãn rõ cho số liệu giả định.
 6. Đối chiếu đầu ra với bước tiếp theo. Học viên phải có thể tiếp tục bằng code được cung cấp sẵn.
+7. Rà lại tiếng Anh trong README, Notebook và đầu ra hiển thị. Lược bỏ những đoạn lặp lại hướng dẫn hoặc kết quả đã rõ từ cell.

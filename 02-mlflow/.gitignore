@@ -1,4 +1,7 @@
-/manifest.json
+/outputs/manifest.json
+/.mlflow/
+/.ipynb_checkpoints/
+/01-tracking/.ipynb_checkpoints/
 
 # Local research materials, including transcripts
 /docs/research/

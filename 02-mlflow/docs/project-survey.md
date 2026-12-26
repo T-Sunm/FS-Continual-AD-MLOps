@@ -415,8 +415,23 @@ Training bằng NumPy/Pillow sẽ ưu tiên manual logging. Các Run thất bạ
 - [x] Đọc interface Monitoring `05-drift` ở mức cần thiết.
 - [x] Đối chiếu yêu cầu tích hợp trong MLflow README.
 - [x] Chọn synthetic dataset làm dữ liệu thực hành xuyên suốt.
-- [ ] Setup môi trường DVC và tạo workspace riêng.
-- [ ] Chạy baseline, kiểm tra 256 ảnh mặc định, raw.dvc, dvc.lock, manifest, metrics và model bundle.
-- [ ] Bắt đầu học MLflow theo outline, triển khai từng thành phần trên hệ thống baseline đã kiểm chứng.
+- [x] Thiết lập môi trường DVC và chạy baseline trên 256 ảnh synthetic.
+- [x] Tích hợp Tracking vào pipeline và kiểm chứng Run qua API. Xem [hướng dẫn phần 2](../01-tracking/README.md).
 
-Phạm vi khảo sát hiện tại là đọc và phân tích mã nguồn. Chưa chạy training pipeline, chưa đo metrics thực tế và chưa kiểm thử tích hợp với Monitoring. Các số lượng mẫu và quy trình ở trên được xác định từ mã nguồn mặc định.
+Baseline DVC với 4 shots và quantile 0,95 đạt `good_flag_rate = 0.21875` và `bad_flag_rate = 1.0`. Giữ hai giá trị này làm mốc đối chiếu với bài DVC. Chưa kiểm thử tích hợp với Monitoring.
+
+## 6. Quyết định triển khai phần 2
+
+### Dữ liệu và đánh giá
+
+- Giữ nguyên snapshot DVC. Lọc theo SHA-256 trong danh sách ảnh và ghi `splits.json` vào từng Run huấn luyện. Với bản demo, 222 ảnh duy nhất gồm 58 ảnh validation, 59 ảnh train, 45 ảnh test bình thường và 60 ảnh test lỗi. Ưu tiên validation để giữ ít nhất 50 mẫu tham chiếu. Không đối chiếu trực tiếp tỷ lệ test mới với baseline trên 128 ảnh.
+- Dùng ảnh `train/good` theo thứ tự cố định để xây dựng prototype. Ghi danh sách ảnh đã chọn cho từng Run. Thử 1, 4 và 8 shots với `quantile = 0.95` trên cùng snapshot.
+- Dùng `validation/good` để hiệu chỉnh ngưỡng và so sánh độ ổn định của điểm trên ảnh bình thường. Ưu tiên độ ổn định, dùng thời gian fit làm tiêu chí phụ. Ghi rõ quy tắc so sánh trước khi chạy. Điểm ít phân tán chưa chứng minh mô hình phát hiện tốt ảnh lỗi.
+- Tách đánh giá trên `test_public/` khỏi bước fit. Chốt ứng viên và ghi lý do trước khi tính FPR và Recall. Ghi `good_flag_rate`, `bad_flag_rate` và tag `final=true` vào Run đã chọn. Tập test cũ đã được dùng để báo cáo baseline.
+
+### Môi trường và cách thực hành
+
+- Tạo `.venv-mlflow` riêng tại gốc repo, cài từ `02-mlflow/requirements.txt` và chọn Python của môi trường này làm kernel trong VS Code.
+- Dùng Tracking Server local trên cổng 5000, SQLite cho metadata và thư mục local cho artifacts. Notebook và CLI cùng đọc `MLFLOW_TRACKING_URI`. Tổ chức Experiment theo danh mục sản phẩm.
+- Thực hành Manual Logging trên Notebook với các hàm dùng chung trong `src/`, sau đó chạy pipeline bằng `dvc repro`. Khi DVC bỏ qua stage fit, chương trình huấn luyện không tạo Run mới.
+- Liên kết Run với Git, DVC và MLflow Dataset Tracking. Giới thiệu `MLproject` ở mục 2.4 để minh họa cách chạy lại cùng cấu hình. Xem [thiết kế tutorial](tutorial-design.md) để biết cách phân chia Notebook và script.

@@ -1,10 +1,21 @@
 # 02 — Experiment Tracking & Model Registry (MLflow)
 
-**Status**: Interface Specification (implementation pending).
+**Start here:** [Part 2 — Experiment management](01-tracking/README.md) covers local setup, tracking, comparison, final evaluation and replay. Registry, export and monitoring integration remain pending.
 
-This document defines the exact integration contract between [`01-dvc`](../01-dvc/README.md) (upstream data and pipeline versioning) and [`03-monitoring`](../03-monitoring/README.md) (downstream serving and observability). Until this module is implemented, `01-dvc` produces a schema-compatible `bundle/` that can be served directly by `03-monitoring`.
+This document defines the integration contract between [`01-dvc`](../01-dvc/README.md) (upstream data and pipeline versioning) and [`03-monitoring`](../03-monitoring/README.md) (downstream serving and observability). The DVC baseline produces a schema-compatible `bundle/` that can be served directly by `03-monitoring`.
 
 ---
+
+### Local workspace layout
+
+| Path | Purpose |
+| --- | --- |
+| `data/raw.dvc`, `data/raw/` | Git-tracked DVC pointer and local image snapshot |
+| `outputs/metrics.json` | Validation metrics tracked in Git |
+| `outputs/manifest.json`, `outputs/bundle/` | DVC-managed pipeline outputs |
+| `.mlflow/mlflow.db`, `.mlflow/artifacts/` | Local tracking database and artifact storage, ignored by Git |
+
+The upstream paths below refer to the original DVC workspace. In this module, run commands from `02-mlflow/` and pass that directory as the workspace. MLflow artifact names and the exported bundle schema stay unchanged.
 
 ## 1. Upstream Contract (Outputs Produced by `01-dvc`)
 

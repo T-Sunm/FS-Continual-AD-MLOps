@@ -1,16 +1,16 @@
 stages:
   fit:
-    cmd: python -m src.train
+    cmd: python -X utf8 -m src.train --dvc
     deps:
-      - raw
+      - data/raw
       - src/train.py
       - src/detector.py
     params:
       - shots
       - quantile
     outs:
-      - bundle
-      - manifest.json
+      - outputs/bundle
+      - outputs/manifest.json
     metrics:
-      - metrics.json:
+      - outputs/metrics.json:
           cache: false

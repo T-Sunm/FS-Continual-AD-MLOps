@@ -1,9 +1,9 @@
 schema: '2.0'
 stages:
   fit:
-    cmd: python -m src.train
+    cmd: python -X utf8 -m src.train --dvc
     deps:
-    - path: raw
+    - path: data/raw
       hash: md5
       md5: 37c11f8b7ffaeed0c9fd95f40554395b.dir
       size: 94375
@@ -14,23 +14,23 @@ stages:
       size: 337
     - path: src/train.py
       hash: md5
-      md5: f5aad30ca99ce16c0b5df45874e82acc
-      size: 3070
+      md5: 50ad4db0cbda03c46af95b6d02f54d95
+      size: 8060
     params:
       params.yaml:
         quantile: 0.95
         shots: 4
     outs:
-    - path: bundle
+    - path: outputs/bundle
       hash: md5
-      md5: 87fe77084cc36e49689f1944d0fa2a7d.dir
-      size: 9081
+      md5: 6ea8f8315ad328c1be2358411937c853.dir
+      size: 8730
       nfiles: 2
-    - path: manifest.json
+    - path: outputs/manifest.json
       hash: md5
       md5: f8c17ba4aab23b66ab71dfa05855aa97
       size: 24665
-    - path: metrics.json
+    - path: outputs/metrics.json
       hash: md5
-      md5: b7c4aa60e355bfd6220bc76fc7f7ec50
-      size: 56
+      md5: 704e5396bf8826d49e18d4654402b0cb
+      size: 236
