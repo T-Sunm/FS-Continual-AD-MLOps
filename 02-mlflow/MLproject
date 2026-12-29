@@ -1,0 +1,6 @@
+sname: few-shot-detector
+entry_points:
+  main:
+    parameters:
+      replay: string
+    command: "python -X utf8 -m src.train --replay {replay}"
