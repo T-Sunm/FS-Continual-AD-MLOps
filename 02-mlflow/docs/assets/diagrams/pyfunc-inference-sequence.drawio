@@ -1,0 +1,261 @@
+<mxfile host="Electron">
+  <diagram name="PyFunc sequence" id="pyfunc">
+    <mxGraphModel dx="2376" dy="1335" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame100" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF3FF;fillOpacity=75;strokeColor=#28568B;strokeOpacity=65;" value="" vertex="1">
+          <mxGeometry height="415" width="1430" x="10" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="title100" parent="1" style="fontFamily=Times New Roman;fontSize=30;fontColor=#28568B;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;" value="Model loading" vertex="1">
+          <mxGeometry height="39" width="275" x="545" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="frame590" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF8EF;fillOpacity=75;strokeColor=#236B49;strokeOpacity=65;" value="" vertex="1">
+          <mxGeometry height="670" width="1430" x="10" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="title590" parent="1" style="fontFamily=Times New Roman;fontSize=30;fontColor=#236B49;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=1;" value="Model inference" vertex="1">
+          <mxGeometry height="39" width="275" x="545" y="501" as="geometry" />
+        </mxCell>
+        <mxCell id="line0" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;shape=line;direction=south;strokeColor=#64748B;dashed=1;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="1120" width="1" x="100" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="participant20-0" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="User" vertex="1">
+          <mxGeometry height="55" width="160" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="participant1130-0" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="User" vertex="1">
+          <mxGeometry height="55" width="160" x="20" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="line1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;shape=line;direction=south;strokeColor=#64748B;dashed=1;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="1120" width="1" x="515" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="participant20-1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="MLflow PyFunc" vertex="1">
+          <mxGeometry height="55" width="206" x="412" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="participant1130-1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="MLflow PyFunc" vertex="1">
+          <mxGeometry height="55" width="206" x="412" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="line2" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;shape=line;direction=south;strokeColor=#64748B;dashed=1;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="1120" width="1" x="850" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="participant20-2" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="AnomalyDetector" vertex="1">
+          <mxGeometry height="55" width="222" x="739" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="participant1130-2" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="AnomalyDetector" vertex="1">
+          <mxGeometry height="55" width="222" x="739" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="line3" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;shape=line;direction=south;strokeColor=#64748B;dashed=1;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="1120" width="1" x="1325" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="participant20-3" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="model.json (artifact)" vertex="1">
+          <mxGeometry height="55" width="230" x="1210" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="participant1130-3" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="model.json (artifact)" vertex="1">
+          <mxGeometry height="55" width="230" x="1210" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="activation190" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;fillColor=#BDD4F0;strokeColor=#5277A6;" value="" vertex="1">
+          <mxGeometry height="320" width="12" x="509" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="activation240" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;fillColor=#BDD4F0;strokeColor=#5277A6;" value="" vertex="1">
+          <mxGeometry height="230" width="12" x="844" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="activation680" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;fillColor=#BDD4F0;strokeColor=#5277A6;" value="" vertex="1">
+          <mxGeometry height="440" width="12" x="509" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="activation730" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;fillColor=#BDD4F0;strokeColor=#5277A6;" value="" vertex="1">
+          <mxGeometry height="310" width="12" x="844" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;rounded=1;arcSize=10;fillColor=none;strokeColor=#236B49;" value="" vertex="1">
+          <mxGeometry height="242" width="660" x="640" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="loop-label" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#236B49;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontStyle=2;" value="For each image" vertex="1">
+          <mxGeometry height="34" width="185" x="650" y="683" as="geometry" />
+        </mxCell>
+        <mxCell id="message0" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="mlflow.pyfunc.load_model(model_uri)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="100" y="150" as="sourcePoint" />
+            <mxPoint x="509" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message1" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="Restore PythonModel">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="521" y="195" as="sourcePoint" />
+            <mxPoint x="844" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message2" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="load_context(context)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="521" y="240" as="sourcePoint" />
+            <mxPoint x="844" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message3" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="Read model.json">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="856" y="285" as="sourcePoint" />
+            <mxPoint x="1325" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message4" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="center and threshold">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="1325" y="330" as="sourcePoint" />
+            <mxPoint x="856" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message5" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="360" />
+              <mxPoint x="890" y="375" />
+            </Array>
+            <mxPoint x="856" y="360" as="sourcePoint" />
+            <mxPoint x="856" y="375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action5" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Store center and threshold" vertex="1">
+          <mxGeometry height="36" width="390" x="901" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="message6" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="Initialization complete">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="844" y="425" as="sourcePoint" />
+            <mxPoint x="521" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message7" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="PyFuncModel">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="509" y="470" as="sourcePoint" />
+            <mxPoint x="100" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message8" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="loaded.predict(batch)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="100" y="580" as="sourcePoint" />
+            <mxPoint x="509" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message9" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="predict(context, model_input)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="521" y="665" as="sourcePoint" />
+            <mxPoint x="844" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message10" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="745" />
+              <mxPoint x="890" y="760" />
+            </Array>
+            <mxPoint x="856" y="745" as="sourcePoint" />
+            <mxPoint x="856" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action10" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Decode the Base64 image" vertex="1">
+          <mxGeometry height="36" width="390" x="901" y="734" as="geometry" />
+        </mxCell>
+        <mxCell id="message11" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="795" />
+              <mxPoint x="890" y="810" />
+            </Array>
+            <mxPoint x="856" y="795" as="sourcePoint" />
+            <mxPoint x="856" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action11" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Extract grayscale features" vertex="1">
+          <mxGeometry height="36" width="390" x="901" y="784" as="geometry" />
+        </mxCell>
+        <mxCell id="message12" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="845" />
+              <mxPoint x="890" y="860" />
+            </Array>
+            <mxPoint x="856" y="845" as="sourcePoint" />
+            <mxPoint x="856" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action12" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Compute brightness and score" vertex="1">
+          <mxGeometry height="36" width="390" x="901" y="834" as="geometry" />
+        </mxCell>
+        <mxCell id="message13" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="895" />
+              <mxPoint x="890" y="910" />
+            </Array>
+            <mxPoint x="856" y="895" as="sourcePoint" />
+            <mxPoint x="856" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action13" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="is_anomaly = int(score &gt; threshold)" vertex="1">
+          <mxGeometry height="36" width="390" x="901" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="message14" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="Prediction DataFrame">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="844" y="975" as="sourcePoint" />
+            <mxPoint x="521" y="975" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="message15" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="Prediction DataFrame">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="509" y="1020" as="sourcePoint" />
+            <mxPoint x="100" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="checkInput" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="605" />
+              <mxPoint x="555" y="620" />
+            </Array>
+            <mxPoint x="521" y="605" as="sourcePoint" />
+            <mxPoint x="521" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="labelInput" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Check the input signature" vertex="1">
+          <mxGeometry height="36" width="277" x="566" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidActivation" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;fillColor=#BDD4F0;strokeColor=#5277A6;" value="" vertex="1">
+          <mxGeometry height="75" width="12" x="509" y="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidCall" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="predict() without image_base64">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="100" y="1075" as="sourcePoint" />
+            <mxPoint x="509" y="1075" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="checkMissing" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=0;labelBackgroundColor=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="1100" />
+              <mxPoint x="555" y="1115" />
+            </Array>
+            <mxPoint x="521" y="1100" as="sourcePoint" />
+            <mxPoint x="521" y="1115" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="labelMissing" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;labelBackgroundColor=none;" value="Missing image_base64" vertex="1">
+          <mxGeometry height="36" width="277" x="566" y="1089" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidResponse" edge="1" parent="1" style="fontFamily=Times New Roman;fontSize=24;fontColor=#000000;align=center;verticalAlign=middle;edgeStyle=none;rounded=0;strokeColor=#333333;strokeWidth=1.6;endArrow=block;endFill=1;dashed=1;labelBackgroundColor=none;" value="MlflowException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-21" as="offset" />
+            <mxPoint x="509" y="1150" as="sourcePoint" />
+            <mxPoint x="100" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

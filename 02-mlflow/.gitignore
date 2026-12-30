@@ -5,3 +5,6 @@
 
 # Local research materials, including transcripts
 /docs/research/
+
+**/.ipynb_checkpoints/
+/outputs/deployment/

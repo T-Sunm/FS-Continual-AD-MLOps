@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="400" viewBox="0 0 1240 400"><title>Registering a model and inspecting version 3</title><rect width="1240" height="400" fill="white"/><g font-family="Times New Roman, Times, serif">
+<rect x="10" y="10" width="326" height="380" rx="11" fill="#EFF6FF" stroke="#7394B8" stroke-width="1.6"/>
+<g transform="translate(30.0 35.0) scale(1.4166666666666667)"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M17 4h4v4" stroke="#28568B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="194" y="58.9" text-anchor="middle" font-size="30" font-weight="700" fill="#28568B">MLflow Tracking</text>
+<text x="173" y="105.92" text-anchor="middle" font-size="24" font-weight="400" fill="#172333">Logged models</text>
+<g transform="translate(66.0 134.0) scale(2.5833333333333335)"><path d="M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8Z M3 6.8l9 4.9 9-4.9M12 11.7V22M7.5 4.4l9 4.9" stroke="#536579" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="97" y="225.92" text-anchor="middle" font-size="24" font-weight="400" fill="#536579">Run 1</text>
+<g transform="translate(218.0 134.0) scale(2.5833333333333335)"><path d="M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8Z M3 6.8l9 4.9 9-4.9M12 11.7V22M7.5 4.4l9 4.9" stroke="#536579" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="249" y="225.92" text-anchor="middle" font-size="24" font-weight="400" fill="#536579">Run 2</text>
+<rect x="34" y="256" width="278" height="108" rx="11" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.6"/>
+<g transform="translate(50.0 276.0) scale(2.8333333333333335)"><path d="M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8Z M3 6.8l9 4.9 9-4.9M12 11.7V22M7.5 4.4l9 4.9" stroke="#28568B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="204" y="297.58" text-anchor="middle" font-size="26" font-weight="700" fill="#28568B">Run 3</text>
+<text x="204" y="334.92" text-anchor="middle" font-size="24" font-weight="400" fill="#28568B">Selected</text>
+<text x="416" y="278.58" text-anchor="middle" font-size="26" font-weight="700" fill="#28568B">Register</text>
+<path d="M353 305H457V292L479 310 457 328V315H353Z" fill="#28568B"/>
+<rect x="496" y="10" width="330" height="380" rx="11" fill="#EFFAF3" stroke="#73A48B" stroke-width="1.6"/>
+<g transform="translate(524.0 35.0) scale(1.4166666666666667)"><path d="M3 6v12c0 5 18 5 18 0V6M3 6c0-5 18-5 18 0S3 11 3 6M3 12c0 5 18 5 18 0" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="684" y="58.9" text-anchor="middle" font-size="30" font-weight="700" fill="#236B49">Model Registry</text>
+<text x="661" y="105.92" text-anchor="middle" font-size="24" font-weight="400" fill="#172333">Registered Model</text>
+<rect x="552" y="138" width="220" height="99" rx="11" fill="#FFFFFF" stroke="#87AC99" stroke-width="1.6"/>
+<text x="661" y="173.25" text-anchor="middle" font-size="25" font-weight="700" fill="#536579">Version 1</text>
+<rect x="536" y="197" width="236" height="99" rx="11" fill="#FFFFFF" stroke="#87AC99" stroke-width="1.6"/>
+<text x="661" y="232.25" text-anchor="middle" font-size="25" font-weight="700" fill="#536579">Version 2</text>
+<rect x="520" y="256" width="282" height="108" rx="11" fill="#D5E8D4" stroke="#73A48B" stroke-width="1.6"/>
+<g transform="translate(542.0 278.0) scale(2.6666666666666665)"><path d="M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8Z M3 6.8l9 4.9 9-4.9M12 11.7V22M7.5 4.4l9 4.9" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="694" y="318.23" text-anchor="middle" font-size="31" font-weight="700" fill="#236B49">Version 3</text>
+<path d="M802 262L904 22" stroke="#73A48B" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M802 358L904 378" stroke="#73A48B" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="904" y="10" width="326" height="380" rx="11" fill="#FFFFFF" stroke="#73A48B" stroke-width="1.6"/>
+<text x="1067" y="58.9" text-anchor="middle" font-size="30" font-weight="700" fill="#236B49">Version 3 Details</text>
+<path d="M927 83L1207 83" stroke="#CCE1D6" stroke-width="2" stroke-dasharray="none"/>
+<g transform="translate(936.0 105.0) scale(1.3333333333333333)"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="990" y="126.92" text-anchor="start" font-size="24" font-weight="400" fill="#172333">Source Run</text>
+<text x="1166" y="126.92" text-anchor="middle" font-size="24" font-weight="700" fill="#28568B">Run 3</text>
+<g transform="translate(936.0 163.0) scale(1.3333333333333333)"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="990" y="184.92" text-anchor="start" font-size="24" font-weight="400" fill="#172333">Creation Time</text>
+<g transform="translate(936.0 221.0) scale(1.3333333333333333)"><path d="M3 3h9l10 10-9 9L3 12Z M7 7h1v1H7Z" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="990" y="242.92" text-anchor="start" font-size="24" font-weight="400" fill="#172333">Tags</text>
+<g transform="translate(936.0 279.0) scale(1.3333333333333333)"><path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 12h7M9 16h7" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="990" y="300.92" text-anchor="start" font-size="24" font-weight="400" fill="#172333">Description</text>
+<g transform="translate(936.0 337.0) scale(1.3333333333333333)"><path d="M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8Z M3 6.8l9 4.9 9-4.9M12 11.7V22M7.5 4.4l9 4.9" stroke="#236B49" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+<text x="990" y="358.92" text-anchor="start" font-size="24" font-weight="400" fill="#172333">Model Source</text>
+</g></svg>

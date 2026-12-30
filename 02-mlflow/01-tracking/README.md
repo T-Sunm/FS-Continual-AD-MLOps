@@ -69,7 +69,7 @@ $runId = Read-Host "Selected Run ID"
 mlflow run . --env-manager local --experiment-name mvtec-demo -P replay=$runId
 ```
 
-On another machine, connect to the same server and restore the code, DVC snapshot, and dependencies first. Check `git_sha`, `source_dirty`, `raw_dvc_hash`, and `data_id`. If the source tree had uncommitted changes, inspect the logged source files. The artifact `workspace_before_fit/dvc.lock` captures the previous pipeline state because DVC updates its lockfile after the stage finishes.
+On another machine, connect to the same server and restore the code, DVC snapshot, and dependencies first. Check `git_sha`, `source_dirty`, `raw_dvc_hash`, and `data_id`. If the source tree had uncommitted changes, inspect the logged source files.
 
 [MLproject](../MLproject) runs training in the active environment. The new run records `replay_of` and receives `verified=true` when the snapshot, parameters, threshold, and validation statistics match. Replay excludes fit timing and skips test evaluation.
 

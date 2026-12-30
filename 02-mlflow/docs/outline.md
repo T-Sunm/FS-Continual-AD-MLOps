@@ -47,24 +47,24 @@
 
 ### **3.1. Đóng gói và sử dụng mô hình**
 
-- **MLflow Model Format và Model Flavors:** Giới thiệu định dạng mô hình trong MLflow, cấu trúc thư mục mô hình, file `MLmodel`, các thành phần đi kèm và cơ chế hỗ trợ nhiều framework.
-- **Đóng gói mô hình tùy chỉnh với MLflow PyFunc:** Dùng `model.json` từ Run đã chọn để khôi phục prototype và ngưỡng phát hiện. Đóng gói logic dự đoán, khai báo Model Signature và cung cấp Input Example.
-- **Quản lý thư viện và mã nguồn đi kèm mô hình:** Kiểm tra các thư viện MLflow tự nhận diện, bổ sung thư viện còn thiếu và đóng gói mã nguồn suy luận trong `src/detector.py` bằng `code_paths`.
-- **Nạp mô hình và thực hiện suy luận:** Dùng Model URI để nạp mô hình đã đóng gói và gọi `predict()` trên ảnh mới.
-- **Kiểm chứng mô hình trong môi trường cô lập:** Chạy dự đoán mà không cần huấn luyện lại hoặc truy cập mã nguồn trong repository. Đối chiếu điểm bất thường và nhãn dự đoán với mô hình gốc trên cùng một bộ ảnh.
+- **Định dạng mô hình và Model Flavors:** Tìm hiểu cấu trúc thư mục của một MLflow Model và các Flavor được khai báo trong tệp `MLmodel`. Phân biệt API riêng của framework với giao diện PyFunc.
+- **Xây dựng mô hình tùy chỉnh với MLflow PyFunc:** Dùng `load_context()` để khôi phục prototype và ngưỡng phát hiện từ `bundle/model.json` của Run đã chọn ở mục 2.3. Trong `predict()`, gọi lại hàm dự đoán của detector và trả về nhãn cho từng ảnh.
+- **Đóng gói và ghi nhận mô hình:** Phân biệt `save_model()` và `log_model()`. Khi ghi nhận mô hình, lưu ID của Run nguồn, kèm mã dự đoán qua `code_paths` và cung cấp Input Example để MLflow suy luận Model Signature. Kiểm tra các thư viện MLflow nhận diện và bổ sung thư viện còn thiếu.
+- **Nạp mô hình và thực hiện dự đoán:** Nạp mô hình bằng Model URI, gọi `predict()` trên ảnh mới và quan sát cách MLflow kiểm tra dữ liệu đầu vào theo Model Signature khi thiếu cột bắt buộc.
+- **Kiểm chứng mô hình trong môi trường cô lập:** Chạy mô hình bằng mã nguồn và thư viện đi kèm gói mô hình, không cần truy cập repository gốc. Đối chiếu điểm bất thường và nhãn dự đoán với detector gốc trên cùng một bộ ảnh.
 
 ### **3.2. Đăng ký và quản lý phiên bản mô hình**
 
-- **Registered Model và Model Version:** Giới thiệu MLflow Model Registry, cách tổ chức mô hình và phân biệt mô hình đã đăng ký với từng phiên bản cụ thể.
-- **Đăng ký mô hình và quản lý metadata:** Đăng ký mô hình từ kết quả thực nghiệm, tạo các phiên bản và bổ sung thông tin quản lý thông qua Tags và Descriptions.
-- **Truy vết nguồn gốc mô hình:** Truy vết một phiên bản mô hình về Run, mã nguồn, dữ liệu, cấu hình và kết quả đánh giá tương ứng.
+- **MLflow Model Registry và các khái niệm cơ bản:** Giới thiệu vai trò của Model Registry, phân biệt Logged Model, Registered Model và Model Version.
+- **Đăng ký mô hình và quản lý metadata:** So sánh các cách đăng ký mô hình và áp dụng cho detector đã kiểm chứng ở mục 3.1. Dùng `MlflowClient` để thêm Tags, cập nhật mô tả, tìm kiếm và truy xuất từng phiên bản.
+- **Truy vết nguồn gốc mô hình:** Từ Model Version, tìm lại Logged Model, Run đóng gói và Run huấn luyện để xác định mã nguồn, phiên bản dữ liệu, cấu hình và kết quả đánh giá tương ứng.
 
 ### 3.3. Quản lý vòng đời mô hình
 
-- **Quản lý và truy xuất mô hình bằng Alias:** Sử dụng Alias để quản lý và truy xuất các phiên bản mô hình.
-- **Huấn luyện lại mô hình khi dữ liệu thay đổi:** Mô phỏng data drift, quản lý phiên bản dữ liệu mới bằng DVC, huấn luyện lại mô hình và ghi nhận thực nghiệm bằng MLflow.
-- **Kiểm tra và thay thế phiên bản mô hình:** So sánh hiệu suất giữa các phiên bản trên cùng tập đánh giá phù hợp, cập nhật Alias và thực hiện rollback khi cần thiết.
-- **Chuẩn bị mô hình cho triển khai:** Xuất mô hình và các artifacts cần thiết để tích hợp với hệ thống Monitoring trong bài tiếp theo.
+- **Quản lý và truy xuất mô hình bằng Alias:** Gán Alias `champion` cho phiên bản đã đăng ký ở mục 3.2, nạp mô hình theo Alias và phân biệt vai trò của `champion` và `challenger`.
+- **Huấn luyện lại mô hình khi dữ liệu thay đổi:** Mô phỏng ảnh chụp trong điều kiện thiếu sáng, khảo sát sự thay đổi của độ sáng, điểm bất thường, Recall và FPR. Quản lý Dataset V2 bằng DVC, huấn luyện lại với cấu hình của phiên bản đầu tiên, ghi nhận thực nghiệm bằng MLflow, đóng gói và kiểm chứng phiên bản ứng viên trước khi gán Alias `challenger`.
+- **Kiểm tra và thay thế phiên bản mô hình:** So sánh Recall và FPR của hai phiên bản trên cùng tập đánh giá độc lập ở cả hai điều kiện ánh sáng. Nếu ứng viên đạt tiêu chí, lưu phiên bản cũ bằng Alias `previous`, chuyển `champion` và nạp lại để kiểm tra. Thực hành rollback khi ánh sáng trở về như cũ và đánh giá phiên bản được chọn trên tập test riêng.
+- **Chuẩn bị mô hình cho triển khai:** Truy vết phiên bản được chọn đến Run huấn luyện, xuất `model.json` và `reference.csv` từ cùng Run và kiểm tra tính tương thích với bài Monitoring tiếp theo.
 
 > **Kết quả đạt được:** Có thể đóng gói, đăng ký, truy vết, kiểm tra, thay thế và khôi phục các phiên bản mô hình, đồng thời chuẩn bị mô hình cho quá trình triển khai.
 > 

@@ -139,9 +139,6 @@ def train(root, shots, quantile, *, output=None, sweep_id=None, replay=None):
         for path in (root / "data/raw.dvc", ROOT / "requirements.txt", ROOT / "src/detector.py",
                      ROOT / "src/train.py", ROOT / "src/compare.py", ROOT / "MLproject"):
             mlflow.log_artifact(str(path))
-        mlflow.log_artifact(str(ROOT.parent / "01-dvc/requirements.txt"), "01-dvc")
-        if (root / "dvc.lock").exists():
-            mlflow.log_artifact(str(root / "dvc.lock"), "workspace_before_fit")
         if replay:
             original = mlflow.get_run(replay).data
             mlflow.set_tag("replay_of", replay)

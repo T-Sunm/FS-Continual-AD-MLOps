@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor U as User
+    participant M as MLflow PyFunc
+    participant D as AnomalyDetector
+    participant A as model.json (artifact)
+
+    rect rgba(59, 130, 246, 0.12)
+        Note over U,A: Model loading
+        U->>+M: mlflow.pyfunc.load_model(model_uri)
+        M->>+D: Restore PythonModel
+        M->>D: load_context(context)
+        D->>A: Read model.json
+        A-->>D: center and threshold
+        D->>D: Store center and threshold
+        D-->>-M: Initialization complete
+        M-->>-U: PyFuncModel
+    end
+
+    rect rgba(16, 185, 129, 0.12)
+        Note over U,A: Model inference
+        U->>+M: model.predict(input_data)
+        M->>+D: predict(context, model_input)
+        loop For each image
+            D->>D: Decode the image
+            D->>D: Extract features
+            D->>D: Compute the anomaly score
+            D->>D: Compare the score with the threshold
+        end
+        D-->>-M: Prediction DataFrame
+        M-->>-U: Prediction DataFrame
+    end

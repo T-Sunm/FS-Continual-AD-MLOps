@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1090" viewBox="0 0 1200 1090">
+<title>Loading and running a custom MLflow detector</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#dbe8f4" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="1200" height="1090" fill="#14181e"/>
+<g font-family="Segoe UI, sans-serif" font-size="17" fill="#edf4ff" text-anchor="middle">
+<rect x="20" y="92" width="1160" height="420" rx="12" fill="#94c5ff" fill-opacity=".055"/><text x="600" y="124" font-size="21" font-weight="600" fill="#94c5ff">Model loading</text>
+<rect x="20" y="528" width="1160" height="468" rx="12" fill="#69dfc0" fill-opacity=".055"/><text x="600" y="560" font-size="21" font-weight="600" fill="#69dfc0">Model inference</text>
+<path d="M100 74V1016" stroke="#8798ab" stroke-dasharray="6 5"/><rect x="10" y="20" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="100" y="53">User</text><rect x="10" y="1016" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="100" y="1049">User</text>
+<path d="M470 74V1016" stroke="#8798ab" stroke-dasharray="6 5"/><rect x="380" y="20" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="470" y="53">MLflow PyFunc</text><rect x="380" y="1016" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="470" y="1049">MLflow PyFunc</text>
+<path d="M790 74V1016" stroke="#8798ab" stroke-dasharray="6 5"/><rect x="700" y="20" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="790" y="53">AnomalyDetector</text><rect x="700" y="1016" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="790" y="1049">AnomalyDetector</text>
+<path d="M1090 74V1016" stroke="#8798ab" stroke-dasharray="6 5"/><rect x="1000" y="20" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="1090" y="53">model.json (artifact)</text><rect x="1000" y="1016" width="180" height="54" rx="7" fill="#203047" stroke="#425c7c"/>
+<text x="1090" y="1049">model.json (artifact)</text><rect x="465" y="170" width="10" height="313" fill="#799ec1"/><rect x="785" y="213" width="10" height="227" fill="#799ec1"/><rect x="465" y="606" width="10" height="356" fill="#799ec1"/><rect x="785" y="654" width="10" height="260" fill="#799ec1"/><rect x="585" y="677" width="460" height="202" rx="6" fill="none" stroke="#69dfc0"/><text x="600" y="701" text-anchor="start" fill="#69dfc0">For each image</text>
+<text x="285" y="161">mlflow.pyfunc.load_model(model_uri)</text>
+<path d="M105 170H464" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="630" y="204">Restore PythonModel</text>
+<path d="M475 213H784" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="630" y="247">load_context(context)</text>
+<path d="M475 256H784" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="940" y="290">Read model.json</text>
+<path d="M795 299H1084" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="940" y="333">center and threshold</text>
+<path d="M1085 342H796" fill="none" stroke="#dbe8f4" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="790" y="376">Store center and threshold</text>
+<path d="M795 385h48v16h-48" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="630" y="431">Initialization complete</text>
+<path d="M785 440H476" fill="none" stroke="#dbe8f4" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="285" y="474">PyFuncModel</text>
+<path d="M465 483H106" fill="none" stroke="#dbe8f4" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="285" y="597">model.predict(input_data)</text>
+<path d="M105 606H464" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="630" y="645">predict(context, model_input)</text>
+<path d="M475 654H784" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="790" y="721">Decode the image</text>
+<path d="M795 730h48v16h-48" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="790" y="761">Extract features</text>
+<path d="M795 770h48v16h-48" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="790" y="801">Compute the anomaly score</text>
+<path d="M795 810h48v16h-48" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="790" y="841">Compare the score with the threshold</text>
+<path d="M795 850h48v16h-48" fill="none" stroke="#dbe8f4" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="630" y="905">Prediction DataFrame</text>
+<path d="M785 914H476" fill="none" stroke="#dbe8f4" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="285" y="953">Prediction DataFrame</text>
+<path d="M465 962H106" fill="none" stroke="#dbe8f4" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/></g></svg>

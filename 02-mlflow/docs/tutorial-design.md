@@ -14,12 +14,22 @@ Khi các thao tác đã quen thuộc, cung cấp sẵn chương trình hoàn ch�
 
 | Thành phần | Nội dung |
 |---|---|
-| Bài viết | Đặt vấn đề từ kết quả bước trước, giải thích lựa chọn kỹ thuật, minh họa bằng đoạn code ngắn và phân tích kết quả thực tế. |
-| Jupyter Notebook | Cung cấp các cell chạy theo thứ tự. Dùng Markdown ngắn để nêu mục đích và chỉ rõ cần quan sát gì sau khi chạy. |
+| Bài viết | Là tài liệu giảng dạy chính. Đặt vấn đề từ kết quả bước trước, trình bày lý thuyết và cơ chế, giải thích lựa chọn kỹ thuật, minh họa bằng code và phân tích kết quả thực tế. |
+| Jupyter Notebook | Là tài liệu thực hành đi kèm, cung cấp các cell chạy theo thứ tự. Dùng Markdown ngắn để nêu mục đích và chỉ rõ cần quan sát gì sau khi chạy. |
 | Python trong `src/` | Chứa logic dùng chung và các lệnh thực thi quy trình hoàn chỉnh. Notebook và DVC Pipeline cùng sử dụng các hàm này. |
 | README | Hướng dẫn chuẩn bị môi trường, lấy dữ liệu, khởi động dịch vụ, chọn kernel, chạy Notebook hoặc CLI và kiểm tra đầu ra. |
 
 Giữ một bản triển khai cho các bước đọc ảnh, trích xuất đặc trưng, xây dựng prototype, tính điểm và đánh giá. Notebook có thể lặp lại vài dòng gọi API MLflow để minh họa. Không sao chép toàn bộ pipeline vào từng Notebook hoặc tạo thêm thư mục chỉ vì bài viết có mục con.
+
+### Quy ước viết bài giảng
+
+- Thiết kế bài viết từ mục tiêu kiến thức trong outline. Người học đọc tutorial phải hiểu được khái niệm, cơ chế hoạt động và cách áp dụng mà không cần mở Notebook để tìm phần lý thuyết hoặc đoạn code cốt lõi.
+- Dẫn dắt theo mạch đặt vấn đề → lý thuyết → cơ chế → ví dụ minh họa → áp dụng vào bài toán → phân tích kết quả. Đây là mạch lập luận, không bắt buộc chia thành sáu tiêu đề.
+- Giải thích kiến thức mới và API quan trọng ngay trong bài viết bằng định nghĩa, ví dụ cụ thể, đoạn code ngắn hoặc hình vẽ. Dùng lại bài toán xuyên suốt để nối kiến thức với thực tế. Lý giải vì sao chọn cách triển khai hiện tại và phạm vi áp dụng khi cần.
+- Minh họa thực hành ngay trong bài bằng đoạn mã, kết quả và lời giải thích. Giữ các thao tác giúp người học hiểu cơ chế hoặc kiểm chứng kết quả. Bỏ lời nhắc mở Notebook, chạy cell và các đoạn tóm tắt lại những bước vừa trình bày.
+- Tập hợp liên kết GitHub tới Notebook, mã nguồn, cấu hình và README hướng dẫn thiết lập trong phụ lục, nhóm theo nội dung thực hành. Giữ tài liệu tham khảo chuyên môn ở nơi giải thích khái niệm.
+- Áp dụng quy ước tutorial-formatting cho tiêu đề tiếng Việt, thuật ngữ Anh–Việt, hộp định nghĩa, code, hình và bảng. Dùng sơ đồ để giải thích cơ chế, kiến trúc hoặc quan hệ khó hình dung. Trong bản nháp, đánh dấu hình chưa vẽ bằng caption mô tả nội dung cần thể hiện.
+- Bản nháp có thể dùng câu chữ đơn giản và hình vẽ chưa hoàn thiện, nhưng phải đủ khung lý thuyết, ví dụ và lập luận để review mạch giảng dạy trước khi chuyển sang triển khai phần tiếp theo.
 
 ### Quy ước cho README và Notebook
 
@@ -33,7 +43,7 @@ Giữ một bản triển khai cho các bước đọc ảnh, trích xuất đ�
 - Chỉ chụp màn hình khi cần chỉ vị trí, thao tác hoặc cách đọc giao diện. Gom các bước trên cùng một màn hình vào một ảnh, đánh số và khoanh vùng cần chú ý. Giữ chữ dễ đọc, cùng giao diện và mức thu phóng. Tránh chụp lại bảng số liệu đã có trong bài.
 - Lưu tất cả ảnh chụp trong `02-mlflow/docs/assets/screenshots/`, không chia thư mục con. Đặt tên theo nội dung để có thể đổi thứ tự bài viết. Chọn ảnh và số liệu từ cùng một lượt chạy đã kiểm chứng.
 
-Phần 2 dự kiến dùng 3–4 ảnh. Nếu một khung hình thể hiện rõ cả chi tiết Run và cây artifact, gộp hai ảnh vào `tracking-run-details.png`.
+Phần 2 sử dụng 5 ảnh đã chốt. Khi rà soát bản hoàn thiện, có thể gộp ảnh nếu một khung hình thể hiện rõ nhiều nội dung.
 
 | Tệp | Nội dung cần chỉ trên giao diện |
 |---|---|
@@ -41,6 +51,7 @@ Phần 2 dự kiến dùng 3–4 ảnh. Nếu một khung hình thể hiện rõ
 | `tracking-run-details.png` | Run ID, nơi xem Parameters, Metrics, Tags và Datasets. |
 | `tracking-run-artifacts.png` | Cây tệp, thư mục `bundle/` và nơi mở tệp của Run. |
 | `experiment-comparison.png` | Bộ lọc theo `sweep_id`, cách chọn ba Run và mở chế độ so sánh. Bỏ ảnh nếu chỉ hiển thị số liệu. |
+| `experiment-reproducibility.png` | Metadata truy vết của Run tái lập, tham số replay và tags `replay_of`, `verified`. |
 
 ## 3. Hình thức thực hành theo từng mục
 
@@ -61,7 +72,7 @@ Phần 2 dự kiến dùng 3–4 ảnh. Nếu một khung hình thể hiện rõ
 | Notebook dự kiến | Phạm vi |
 |---|---|
 | `01-experiment-tracking.ipynb` | 2.1 và 2.2 |
-| `02-experiment-comparison.ipynb` | 2.3 |
+| `02-experiment-comparison.ipynb` | 2.3 và 2.4 |
 | `03-mlflow-models.ipynb` | 3.1 |
 | `04-model-registry.ipynb` | 3.2 |
 
@@ -80,9 +91,13 @@ Khi sang mục 2.3, dùng lại chức năng logging. Tập trung giải thích 
 ## 5. Quy trình viết và kiểm chứng
 
 1. Xác định kiến thức mới, code kế thừa và kết quả học viên cần quan sát.
-2. Phác thảo phần dẫn nhập và thứ tự thực hành. Chuẩn bị Notebook, script hoặc cấu hình cần thiết cho mục đó.
+2. Phác thảo mạch giảng dạy theo outline, xác định lý thuyết, cơ chế, ví dụ minh họa và kết quả cần giải thích. Chuẩn bị Notebook, script hoặc cấu hình theo mạch bài giảng.
 3. Kiểm tra Notebook từ kernel mới bằng Run All. Chạy lại theo hướng dẫn để phát hiện biến còn sót, đường dẫn sai hoặc thao tác tạo trùng dữ liệu.
 4. Kiểm tra CLI từ đúng thư mục ghi trong README. Nêu rõ đầu vào cần có, nơi lưu kết quả và hành vi khi chạy lại.
 5. Dùng kết quả đã kiểm chứng để hoàn thiện bản nháp, hình minh họa và hướng dẫn đọc kết quả. Gắn nhãn rõ cho số liệu giả định.
 6. Đối chiếu đầu ra với bước tiếp theo. Học viên phải có thể tiếp tục bằng code được cung cấp sẵn.
 7. Rà lại tiếng Anh trong README, Notebook và đầu ra hiển thị. Lược bỏ những đoạn lặp lại hướng dẫn hoặc kết quả đã rõ từ cell.
+
+## 6. Hình minh họa cần bổ sung
+
+- [ ] Hình 4.3 — Vẽ sau bằng Draw.io. Client A đăng ký mô hình, Client B kiểm tra và gán Alias, sau đó Client A nạp mô hình qua Alias.
