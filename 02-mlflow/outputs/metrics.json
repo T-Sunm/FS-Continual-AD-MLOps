@@ -1,0 +1,9 @@
+{
+  "threshold": 0.041163832720588205,
+  "val_score_mean": 0.02310379162440838,
+  "val_score_std": 0.010342227387985448,
+  "val_score_median": 0.022323069852941153,
+  "n_train_available": 59,
+  "n_train_used": 4,
+  "n_validation": 58
+}

@@ -1,10 +1,40 @@
 # 02 — Experiment Tracking & Model Registry (MLflow)
 
-**Status**: Interface Specification (implementation pending).
+**Start here:** [Part 2 — Experiment management](01-tracking/README.md) covers local setup, tracking, comparison, final evaluation and replay. Run notebooks 01 through 09 in order using the same Python 3.12 kernel.
 
-This document defines the exact integration contract between [`01-dvc`](../01-dvc/README.md) (upstream data and pipeline versioning) and [`03-monitoring`](../03-monitoring/README.md) (downstream serving and observability). Until this module is implemented, `01-dvc` produces a schema-compatible `bundle/` that can be served directly by `03-monitoring`.
+| Notebooks | Workflow |
+| --- | --- |
+| 01-02 | Generate the demo snapshot and select a detector using validation data. |
+| 03-04 | Package the detector and register a verified version on port 5000. |
+| 05-06 | Simulate drift, compare versions, rehearse rollback and export the bundle. |
+| 07-09 | Use the separate shared server on port 5001 for tracking and registry review. |
+
+Use a fresh clone on a working branch. Keep Git history available and configure your Git identity. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on PATH for the isolated package checks. Notebook 05 changes the demo data from V1 to V2 and asks you to commit the new DVC pointer locally. Keep this exercise commit on your working branch.
+
+Before Notebook 07, start Docker with Compose available. From `02-mlflow/05-collaboration`, run the following commands once for a new checkout. The example credentials are for local practice only.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d
+docker compose ps
+```
+
+Wait for the tracking server to respond at [port 5001](http://127.0.0.1:5001). Saved notebook outputs illustrate a previous execution. Your run IDs and timings will differ.
+
+This document defines the integration contract between [`01-dvc`](../01-dvc/README.md) (upstream data and pipeline versioning) and [`03-monitoring`](../03-monitoring/README.md) (downstream serving and observability). The DVC baseline produces a schema-compatible `bundle/` that can be served directly by `03-monitoring`.
 
 ---
+
+### Local workspace layout
+
+| Path | Purpose |
+| --- | --- |
+| `data/raw.dvc`, `data/raw/` | Git-tracked DVC pointer and local image snapshot |
+| `outputs/metrics.json` | Validation metrics tracked in Git |
+| `outputs/manifest.json`, `outputs/bundle/` | DVC-managed pipeline outputs |
+| `.mlflow/mlflow.db`, `.mlflow/artifacts/` | Local tracking database and artifact storage, ignored by Git |
+
+The upstream paths below refer to the original DVC workspace. In this module, run commands from `02-mlflow/` and pass that directory as the workspace. MLflow artifact names and the exported bundle schema stay unchanged.
 
 ## 1. Upstream Contract (Outputs Produced by `01-dvc`)
 
@@ -84,7 +114,7 @@ The `02-mlflow/` module should implement the following four components:
   - **Tags**: source Git SHA, `raw.dvc` hash, `category`, `data_id`, dependency versions.
   - **Parameters**: actual `shots`, `quantile`.
   - **Metrics**: calibrated `threshold`, sample counts per split, fit duration (seconds), validation score summary statistics.
-  - **Artifacts**: `manifest.json`, `dvc.lock`, `params.yaml`, `detector.py`, and the exported candidate `bundle/`.
+  - **Artifacts**: `manifest.json`, `raw.dvc`, `params.yaml`, `requirements.txt`, `detector.py`, and the exported candidate `bundle/`.
 - Mark failed runs with status `FAILED` and block model registration on failure.
 
 ### C. Candidate comparison and evaluation discipline
