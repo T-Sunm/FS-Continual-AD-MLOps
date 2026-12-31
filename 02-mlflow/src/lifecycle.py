@@ -24,7 +24,7 @@ def prepare_search(root, manifests, runs, client):
     manifest, splits = snapshot(root)
     assert manifest == manifests[1], "Restore Dataset V2 before the sweep."
     digest = runs[1].data.tags["raw_dvc_hash"]
-    assert (root / "src/detector.py").read_text(encoding="utf8") == mlflow.artifacts.load_text(
+    assert (root.parent / "shared/detector.py").read_text(encoding="utf8") == mlflow.artifacts.load_text(
         f"runs:/{evidence_run}/detector.py")
     experiment_id = runs[1].info.experiment_id
     assert mlflow.get_experiment_by_name("mvtec-demo").experiment_id == experiment_id
@@ -89,14 +89,14 @@ def plot_comparison(scores, limits):
     return fig
 
 
-def export_bundle(root, client, name, selected, run, evidence_run, passed):
+def export_bundle(root, client, name, selected, run, evidence_run, passed, *, require_champion=True):
     source = f"runs:/{run.info.run_id}/bundle/"
     state = mlflow.artifacts.load_dict(source + "model.json")
     package = Path(mlflow.artifacts.download_artifacts(artifact_uri=selected.source))
     assert state == json.loads((package / "artifacts/model.json").read_text(encoding="utf8"))
     assert state["data_id"] == run.data.tags["data_id"]
     assert state["threshold"] == run.data.metrics["threshold"]
-    assert state["schema"] == 1 and state["category"] == "demo"
+    assert state["schema"] == 1 and state["category"] == run.data.tags["category"]
     center = np.asarray(state["center"])
     assert center.shape == (256,) and ((center >= 0) & (center <= 1)).all()
     assert 0 <= state["threshold"] <= 1
@@ -112,10 +112,12 @@ def export_bundle(root, client, name, selected, run, evidence_run, passed):
     metadata = {"model": name, "version": selected.version, "source": selected.source,
                 "training_run": run.info.run_id, "data_id": state["data_id"],
                 "dvc_hash": run.data.tags["raw_dvc_hash"], "evidence_run": evidence_run,
-                "purpose": "monitoring-demo", "promotion_passed": passed}
-    assert client.get_model_version_by_alias(name, "champion").source == selected.source
+                "purpose": "monitoring", "promotion_passed": passed}
+    if require_champion:
+        assert client.get_model_version_by_alias(name, "champion").source == selected.source
     bundle.mkdir(parents=True, exist_ok=True)
     state["run_id"] = run.info.run_id
+    state["model_version"] = str(selected.version)
     (bundle / "model.json").write_text(json.dumps(state, indent=2), encoding="utf8")
     (bundle / "reference.csv").write_bytes(reference.read_bytes())
     (output / "deployment.json").write_text(json.dumps(metadata, indent=2), encoding="utf8")

@@ -33,6 +33,10 @@ $workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
 3. Copy this stage into the workspace:
 
 ```powershell
+$lab = $workspace
+$workspace = Join-Path $lab "01-dvc/stage"
+New-Item -ItemType Directory -Path "$lab/01-dvc" -Force | Out-Null
+Copy-Item ./shared "$lab/shared" -Recurse
 Copy-Item ./01-dvc/02-data $workspace -Recurse
 ```
 

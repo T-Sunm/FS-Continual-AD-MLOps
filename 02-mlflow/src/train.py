@@ -92,7 +92,7 @@ def train(root, shots, quantile, *, output=None, sweep_id=None, replay=None):
         work = Path(tmp)
         mlflow.log_params(params)
         git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        dirty = subprocess.check_output(["git", "status", "--porcelain", "--", "src"], cwd=ROOT)
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--", "src", "../shared"], cwd=ROOT)
         mlflow.set_tag("source_dirty", str(bool(dirty)).lower())
         raw_hash = yaml.safe_load((root / "data/raw.dvc").read_text())["outs"][0]["md5"]
         mlflow.set_tags(dict(category=category, raw_dvc_hash=raw_hash, git_sha=git_sha,
@@ -136,7 +136,7 @@ def train(root, shots, quantile, *, output=None, sweep_id=None, replay=None):
         if output:
             mlflow.log_artifact(str(target / "manifest.json"))
             mlflow.log_artifacts(str(bundle), "bundle")
-        for path in (root / "data/raw.dvc", ROOT / "requirements.txt", ROOT / "src/detector.py",
+        for path in (root / "data/raw.dvc", ROOT / "requirements.txt", ROOT.parent / "shared/detector.py",
                      ROOT / "src/train.py", ROOT / "src/compare.py", ROOT / "MLproject"):
             mlflow.log_artifact(str(path))
         if replay:

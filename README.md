@@ -1,213 +1,92 @@
 # FS-Continual-AD-MLOps
 
-An end-to-end MLOps pipeline for visual anomaly detection on [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2). The project separates data versioning, experiment tracking and model registry, and production observability into three modular stages:
+Phát hiện bất thường trên ảnh sản phẩm với ít ảnh mẫu bình thường. Dự án theo dõi một phiên bản dữ liệu từ lúc huấn luyện đến khi API trả dự đoán. Bạn có thể chạy bằng CPU với dữ liệu tổng hợp hoặc dùng một nhóm sản phẩm của [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2).
+
+**Chạy thử** — Xem [hướng dẫn cài đặt](#installation), sau đó chạy `python pipeline.py all` để kiểm tra cả ba phần.
+
+## Luồng dữ liệu
 
 ```text
-01-dvc (Data & Artifact Versioning)
-        │
-        ├──▶ 02-mlflow (Tracking, Registry & Export Contract)
-        │             │
-        ▼             ▼
-03-monitoring (FastAPI, Prometheus, Grafana, Loki & Evidently AI)
+01-dvc/workspace/data/raw + raw.dvc
+        │   ảnh và mã phiên bản DVC
+        ▼
+02-mlflow/src/train.py → MLflow Tracking → PyFunc → Registry @champion
+        │   runtime/outputs/deployment/{deployment.json,bundle/}
+        ▼
+03-monitoring/05-drift → FastAPI → Prometheus + Grafana + Loki
+        └── cửa sổ 50 ảnh → kiểm định KS và báo cáo Evidently
 ```
 
-- **Data & Pipeline Versioning (`01-dvc`)**: Tracks MVTec AD 2 category snapshots, training parameters, SHA-256 data manifests, metrics, and exported model bundles with Git, DVC, local storage, and Amazon S3.
-- **Experiment Tracking & Model Registry (`02-mlflow`)**: Interface specification defining the upstream DVC input contract, MLflow tracking/registry workflow, and downstream serving bundle contract.
-- **Serving & Monitoring (`03-monitoring`)**: Serves one product category per FastAPI process and observes service health, latency, prediction scores, structured logs, and distribution drift via Prometheus, Grafana, Loki, and Evidently AI.
+| Thành phần | Trách nhiệm và hướng dẫn |
+| --- | --- |
+| [01-dvc](01-dvc/README.md) | Chuẩn bị bốn tập ảnh, lưu snapshot vào cache DVC và kiểm tra thay đổi. Các bài riêng hướng dẫn Git, local remote và S3. |
+| [02-mlflow](02-mlflow/README.md) | Đọc thẳng snapshot của phần 1, huấn luyện, lưu tham số, kiểm tra gói PyFunc, đăng ký và xuất phiên bản model. |
+| [03-monitoring](03-monitoring/README.md) | Đọc bundle của phần 2, dự đoán, đo độ trễ, ghi log và phát hiện thay đổi phân phối ảnh. |
+| [shared](shared/README.md) | Dùng chung hàm đọc ảnh, tính điểm, chuẩn bị dữ liệu, baseline và công cụ tạo lưu lượng. |
+| [pipeline.py](pipeline.py) | Điều phối bằng Python ở root. Các bài thực hành cũ có thể chạy riêng. |
 
-> **Baseline Model Scope**: The included CPU detector computes a grayscale 16x16 prototype from a few normal training images and flags test images whose mean absolute deviation exceeds a validation quantile threshold. It serves as a deterministic, lightweight baseline for full MLOps pipeline integration without requiring GPU hardware.
-
-Because `01-dvc` exports a schema-compliant `bundle/` directly, `03-monitoring` can run immediately against DVC outputs without waiting for an MLflow server, S3 bucket, or dataset download.
-
----
-
-## Repository Structure
-
-| Component | Directory | Description |
-| --- | --- | --- |
-| Data Versioning | [`01-dvc/`](01-dvc/README.md) | Five progressive DVC stages from Git/DVC fundamentals to S3-backed automated pipelines |
-| Tracking & Registry | [`02-mlflow/`](02-mlflow/README.md) | Upstream/downstream contracts and implementation specification for MLflow integration |
-| Serving & Monitoring | [`03-monitoring/`](03-monitoring/README.md) | Five progressive monitoring stages from FastAPI serving to Prometheus, Grafana, Loki, and Evidently AI drift reports |
-
-### Progressive Stage Overview
-
-Each numbered subdirectory is self-contained and incrementally adds one layer of the pipeline:
-
-| Stage | Data Versioning (`01-dvc`) | Serving & Monitoring (`03-monitoring`) |
-| --- | --- | --- |
-| 01 | [Git and DVC synchronization](01-dvc/01-git/README.md) | [Inference API with FastAPI](03-monitoring/01-api/README.md) |
-| 02 | [MVTec AD 2 dataset snapshots](01-dvc/02-data/README.md) | [Prometheus metrics collection](03-monitoring/02-metrics/README.md) |
-| 03 | [Reproducible DVC pipeline](01-dvc/03-fit/README.md) | [Grafana service dashboards](03-monitoring/03-dashboard/README.md) |
-| 04 | [Local filesystem remote storage](01-dvc/04-local/README.md) | [Structured prediction logs with Loki](03-monitoring/04-logs/README.md) |
-| 05 | [Amazon S3 remote and automation](01-dvc/05-s3/README.md) | [KS drift gauges and Evidently AI reports](03-monitoring/05-drift/README.md) |
-
----
-
-## Prerequisites
-
-- **Python 3.12**
-- **Git 2.23+** (with `user.name` and `user.email` configured for commits)
-- **PowerShell** (Windows PowerShell 5.1 or PowerShell 7+)
-- **Docker & Docker Compose v2** with Linux containers (required for `03-monitoring/02-metrics` through `03-monitoring/05-drift`)
-
----
+Mỗi ảnh được chuyển sang thang xám, thu về 16 × 16 và chuẩn hóa về [0, 1]. Trung bình của 4 ảnh tốt tạo vector mẫu 256 phần tử. Điểm bất thường là trung bình độ lệch tuyệt đối so với mẫu. API đánh dấu ảnh khi điểm vượt phân vị 95% của điểm validation. Đây là baseline phục vụ thực hành. Việc kiểm tra gói model chỉ xác nhận kết quả suy luận khớp nhau. Cần đánh giá chất lượng trên dữ liệu thực trước khi triển khai.
 
 ## Installation
 
-Run each command below sequentially from the parent directory where you want to store the repository.
+Dùng **Python 3.12**, Git và một bản clone có thư mục `.git`. Cần Internet để cài thư viện lần đầu. Chạy từ thư mục chứa `pipeline.py`. Một môi trường ảo dùng cho cả ba phần trong luồng tích hợp.
 
-### 1. Clone the repository
+### Windows PowerShell
 
 ```powershell
 git clone https://github.com/ThuanNaN/FS-Continual-AD-MLOps.git
-```
-
-### 2. Enter the repository root
-
-```powershell
 Set-Location FS-Continual-AD-MLOps
 ```
 
-### 3. Create the DVC virtual environment
+Nếu đã có repo, mở đúng thư mục đang chứa bản tích hợp và bỏ qua lệnh clone. Khi thử bản sửa chưa push, dùng chính thư mục đã sửa.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe pipeline.py all
+```
+
+### Linux hoặc macOS
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python pipeline.py all
+```
+
+Các lệnh tiếp theo dùng `python` của môi trường trên. Kích hoạt bằng `.\.venv\Scripts\Activate.ps1` hoặc `source .venv/bin/activate` trong từng terminal. Nếu PowerShell chặn script, gọi trực tiếp `.\.venv\Scripts\python.exe` thay cho `python`.
+
+## Chạy và kiểm tra
+
+| Lệnh từ root | Kết quả |
+| --- | --- |
+| `python pipeline.py data` | Lần đầu tạo 64 ảnh mỗi tập và chạy DVC add. Lần sau ghi nhận dữ liệu hiện có. |
+| `python pipeline.py train` | Từ chối snapshot thay đổi chưa ghi nhận. Tạo run, so sánh 4 dự đoán, đăng ký phiên bản mới, gán alias champion và xuất bundle. |
+| `python pipeline.py test` | Kiểm tra hash, định danh, ảnh tốt/lỗi, HTTP 400, 409, metrics và báo cáo HTML. Không cần mở server. |
+| `python pipeline.py all` | Chạy lần lượt data, train, test. Kết thúc bằng `PASS: DVC -> MLflow -> Monitoring`. Mỗi lần chạy lại tạo phiên bản mới. |
+| `python pipeline.py ui` | Mở [MLflow](http://127.0.0.1:5000) trên SQLite của project. |
+| `python pipeline.py serve` | Mở [FastAPI](http://127.0.0.1:8000/docs) ở terminal khác. |
+| `python pipeline.py stack` | Thay cho serve khi cần Docker Desktop hoặc Engine chạy Linux containers, BuildKit và Compose v2.17+. Dựng lại API, Prometheus, Grafana, Loki. |
+
+Kiểm tra `GET /health` với `02-mlflow/runtime/outputs/deployment/deployment.json`. Giá trị `run_id` phải khớp `training_run`, `model_version` khớp `version` và `data_id` phải trùng. Sau khi train lại, khởi động lại API hoặc chạy lại stack để nạp model mới. Chỉ chạy một tiến trình ghi deployment tại một thời điểm.
+
+## Dữ liệu thật và huấn luyện lại
+
+Xem [cấu trúc dữ liệu](01-dvc/README.md). Với workspace mới, dùng `python pipeline.py all --source "D:/mvtec/apple" --limit 100`. Để thay dataset, lưu trữ hoặc đổi tên toàn bộ `01-dvc/workspace` trước. Lệnh train đọc [params.yaml](01-dvc/05-s3/params.yaml). Giữ tối thiểu 50 ảnh validation khác nhau.
+
+Khi phát hiện drift, kiểm tra ảnh, điều kiện ánh sáng và nhãn. Chỉ đưa dữ liệu đã duyệt vào snapshot mới, chạy lại quy trình rồi so sánh phiên bản trong MLflow. Cảnh báo không tự động kích hoạt training. Luồng local tự chọn phiên bản vừa qua kiểm tra tương thích. Bài so sánh chất lượng, promotion và rollback nằm trong notebook 05–06.
+
+## Các bài thực hành độc lập
+
+Các thư mục số bên trong từng phần hướng dẫn từng kỹ thuật. Chúng dùng workspace và môi trường riêng. Giữ thư mục `shared/` khi sao chép bài thực hành. Cài theo nhu cầu từ root.
 
 ```powershell
 python -m venv .venv-dvc
-```
-
-### 4. Install DVC pipeline dependencies
-
-```powershell
-./.venv-dvc/Scripts/python.exe -m pip install -r 01-dvc/requirements.txt
-```
-
-### 5. Create the monitoring virtual environment
-
-```powershell
+.\.venv-dvc\Scripts\python.exe -m pip install -r 01-dvc/requirements.txt
+python -m venv .venv-mlflow
+.\.venv-mlflow\Scripts\python.exe -m pip install -r 02-mlflow/requirements.txt
 python -m venv .venv-monitor
+.\.venv-monitor\Scripts\python.exe -m pip install -r 03-monitoring/05-drift/requirements.txt
 ```
 
-### 6. Install monitoring service dependencies
-
-```powershell
-./.venv-monitor/Scripts/python.exe -m pip install -r 03-monitoring/05-drift/requirements.txt
-```
-
----
-
-## End-to-End Quick Start
-
-This walkthrough executes the complete DVC pipeline in an isolated temporary workspace (using deterministic synthetic images) and serves the resulting bundle directly through the drift-enabled FastAPI service. To use real MVTec AD 2 data, replace `demo` with the path to a single category folder (for example, `D:\mvtecad2\can`).
-
-### Part A: Generate a versioned bundle with DVC
-
-1. Activate the DVC environment from the repository root:
-
-```powershell
-./.venv-dvc/Scripts/Activate.ps1
-```
-
-2. Create a clean workspace path outside the Git repository:
-
-```powershell
-$workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
-```
-
-3. Copy the complete DVC pipeline template into the workspace:
-
-```powershell
-Copy-Item ./01-dvc/05-s3 $workspace -Recurse
-```
-
-4. Switch into the workspace directory:
-
-```powershell
-Push-Location $workspace
-```
-
-5. Run the automated pipeline to prepare data, track `raw/`, fit the model, and export `bundle/`:
-
-```powershell
-./run.ps1 -Source demo
-```
-
-6. Inspect the computed evaluation metrics:
-
-```powershell
-Get-Content metrics.json
-```
-
-7. Return to the repository root:
-
-```powershell
-Pop-Location
-```
-
-8. Deactivate the DVC environment:
-
-```powershell
-deactivate
-```
-
-### Part B: Start the inference and drift API
-
-1. Activate the monitoring environment:
-
-```powershell
-./.venv-monitor/Scripts/Activate.ps1
-```
-
-2. Point the service to the bundle exported by DVC:
-
-```powershell
-$env:BUNDLE = "$workspace/bundle"
-```
-
-3. Enter the full monitoring service directory:
-
-```powershell
-Set-Location ./03-monitoring/05-drift
-```
-
-4. Run the integration test suite against the bundle:
-
-```powershell
-python -m unittest -q
-```
-
-5. Start the FastAPI server (when running without Docker Compose, failed Loki log deliveries are safely counted in `ad_log_errors_total`):
-
-```powershell
-python -m uvicorn app:app --port 8000
-```
-
-### Part C: Send traffic and export an Evidently AI drift report
-
-Open a **second PowerShell terminal** at the repository root and run each step:
-
-1. Verify service health and loaded model identity:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-```
-
-2. Send 60 brightness-shifted images to trigger distribution drift:
-
-```powershell
-./.venv-monitor/Scripts/python.exe ./03-monitoring/05-drift/send.py --count 60 --factor 1.8
-```
-
-3. Download the generated Evidently AI HTML drift report:
-
-```powershell
-curl.exe -f http://127.0.0.1:8000/report -o drift.html
-```
-
-4. Stop Uvicorn with `Ctrl+C` in the first terminal before launching the full Docker Compose stack (Prometheus, Grafana, Loki, and FastAPI) described in [`03-monitoring/05-drift/README.md`](03-monitoring/05-drift/README.md).
-
----
-
-## Security & Operational Notes
-
-- Keep raw datasets, AWS credentials, `.env` files, and runtime artifacts outside Git (see [`.gitignore`](.gitignore)).
-- Never hardcode AWS keys inside tracked scripts or DVC configuration files; always use `--local` DVC remotes and AWS profiles or environment variables.
-- All Docker Compose ports bind strictly to `127.0.0.1` for local operation.
+Dữ liệu, cache DVC, SQLite và model tích hợp được lưu cục bộ và bỏ qua trong Git. Sao lưu cả workspace và runtime nếu cần giữ lịch sử. Giữ thông tin AWS trong profile cục bộ, tránh commit khóa hoặc file .env. Chỉ nạp gói MLflow từ nguồn tin cậy. Các dịch vụ demo được bind vào loopback.

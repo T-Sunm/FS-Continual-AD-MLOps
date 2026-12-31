@@ -5,6 +5,7 @@ stages:
       - data/raw
       - src/train.py
       - src/detector.py
+      - ../shared/detector.py
     params:
       - shots
       - quantile

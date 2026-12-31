@@ -1,4 +1,35 @@
-# 02 — Experiment Tracking & Model Registry (MLflow)
+# 02 · Theo dõi thí nghiệm và đăng ký model
+
+[Phần 01](../01-dvc/README.md) cung cấp ảnh và pointer trong `01-dvc/workspace/data`. Phần này đọc trực tiếp cả hai. Luồng tích hợp không tạo thêm bản sao ảnh trong 02-mlflow.
+
+## Cài đặt và chạy
+
+Từ root của bản clone, dùng Python 3.12 và Git. Nếu đã cài môi trường theo [README chính](../README.md#installation), chỉ cần kích hoạt lại trong terminal mới. Trên Linux dùng `source .venv/bin/activate`.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python pipeline.py data
+python pipeline.py train
+python pipeline.py ui
+```
+
+Bỏ qua data nếu đã chuẩn bị snapshot. Mở [MLflow UI](http://127.0.0.1:5000) và chọn experiment `mvtec-demo`. Nếu dùng dữ liệu thật, thay demo bằng tên category. Luồng tích hợp dùng `runtime/tracking.db` và `runtime/mlruns`. Các notebook dùng server và dataset riêng. Dừng UI bằng Ctrl+C trước khi chạy server notebook trên cùng cổng.
+
+## Theo dõi một phiên bản
+
+1. Kiểm tra trạng thái DVC. Nếu ảnh thay đổi, train dừng trước khi ghi run. Xác nhận thay đổi ở phần 01.
+2. Mở run `4-shot`. Xem shots, quantile, threshold, n_validation và tags git_sha, raw_dvc_hash, data_id. Manifest lưu SHA-256 của từng file. Ảnh trùng nội dung được loại theo thứ tự validation, train, test tốt, test lỗi.
+3. Mở run `package-and-check`. Gói PyFunc nhận cột image_base64. Bốn ảnh validation phải cho cùng brightness, score và nhãn với hàm dùng bởi API. Chỉ số parity_images bằng 4.
+4. Mở Models → local-ad-demo. Phiên bản vừa xác thực nhận alias champion. Đây là chính sách demo cục bộ. Quy trình đánh giá ứng viên theo tiêu chí chất lượng và rollback nằm ở notebook 05–06.
+5. Xem `runtime/outputs/deployment/deployment.json` để đối chiếu training_run, evidence_run, dvc_hash và version. Trong bundle, model.json chứa tâm, ngưỡng và định danh. reference.csv chứa brightness và score của validation.
+
+Chạy `python pipeline.py test` rồi chuyển sang [phần 03](../03-monitoring/README.md). Thay đổi tham số tại [params.yaml](../01-dvc/05-s3/params.yaml) và chạy lại train nếu muốn so sánh các run trên cùng data_id. Phần tài liệu tiếng Anh dưới đây mô tả riêng chuỗi notebook và hợp đồng trao đổi với workspace DVC bên ngoài.
+
+---
+
+## Workshop reference · bài thực hành riêng
 
 **Start here:** [Part 2 — Experiment management](01-tracking/README.md) covers local setup, tracking, comparison, final evaluation and replay. Run notebooks 01 through 09 in order using the same Python 3.12 kernel.
 
