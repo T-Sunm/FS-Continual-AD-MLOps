@@ -2,6 +2,8 @@
 
 Ingest a bounded subset of one MVTec AD 2 product category (or a deterministic synthetic fixture) and version the `raw/` directory with DVC without mutating the original source data.
 
+![Dataset snapshot pipeline from source images to raw.dvc](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).

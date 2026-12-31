@@ -2,6 +2,8 @@
 
 Define a parameterized DVC pipeline (`dvc.yaml` + `params.yaml`) that fits the baseline anomaly detector, records SHA-256 input manifests, tracks evaluation metrics, and exports a serving-ready `bundle/`.
 
+![DVC fit stage inputs and outputs](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).

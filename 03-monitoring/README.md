@@ -2,6 +2,8 @@
 
 [DVC](../01-dvc/README.md) records the dataset version. [MLflow](../02-mlflow/README.md) exports the champion model and validation scores. FastAPI loads both files from `02-mlflow/runtime/outputs/deployment/bundle/` at startup and can continue serving after the MLflow UI stops.
 
+![Monitoring stack built up across stages 01 to 05](assets/pipeline.png)
+
 ## Integrated Setup
 
 Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root.

@@ -2,6 +2,8 @@
 
 Automate snapshot ingestion, DVC pipeline execution, and artifact publishing to either a local filesystem remote or Amazon S3.
 
+![Amazon S3 remote pipeline with run.ps1 and clean-clone recovery](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).

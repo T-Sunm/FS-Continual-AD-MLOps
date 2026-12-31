@@ -2,6 +2,8 @@
 
 [Data versioning](../01-dvc/README.md) provides the images and DVC pointer. This module records experiments, packages a PyFunc model, and exports the registered champion for [serving and monitoring](../03-monitoring/README.md).
 
+![MLflow module pipeline and notebook workflow](assets/pipeline.png)
+
 ## Integrated Setup
 
 Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root.

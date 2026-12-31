@@ -2,6 +2,8 @@
 
 An end-to-end MLOps workshop for few-shot visual anomaly detection on [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2). Track an image dataset with DVC, register a detector in MLflow, and trace a FastAPI prediction back to its training run and dataset version.
 
+![End-to-end pipeline across DVC, MLflow, and monitoring](assets/pipeline.png)
+
 [Installation](#installation) · [Quick Start](#quick-start) · [Pipeline Commands](#pipeline-commands) · [Workshop Modules](#workshop-modules)
 
 ## Architecture

@@ -2,6 +2,8 @@
 
 Run the commands below in PowerShell. Both notebooks use the same Python modules as the CLI.
 
+![Experiment tracking, comparison, selection, and replay](assets/pipeline.png)
+
 ## 2.1 Start the tracking server
 
 From the repository root, create the environment with Python 3.12. Skip this step if you already installed the dependencies.

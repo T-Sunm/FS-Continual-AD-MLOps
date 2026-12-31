@@ -2,6 +2,8 @@
 
 Track a data file via lightweight Git metadata pointers (`.dvc`) and switch between revisions using the local DVC cache.
 
+![Git and DVC revision workflow for sample.txt](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).

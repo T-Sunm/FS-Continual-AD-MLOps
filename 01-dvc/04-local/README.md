@@ -2,6 +2,8 @@
 
 Publish versioned datasets and model bundles to a local filesystem DVC remote and verify full artifact recovery from a clean Git clone.
 
+![Local disk remote push and clean-clone recovery](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).

@@ -2,6 +2,8 @@
 
 This module implements reproducible data management, model fitting, and artifact storage for [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2) using Git and DVC.
 
+![DVC module pipeline across stages 01 to 05](assets/pipeline.png)
+
 The integrated pipeline writes a single snapshot to `01-dvc/workspace/data/`. [MLflow](../02-mlflow/README.md) reads the images and DVC pointer directly from this directory.
 
 ## Integrated Setup

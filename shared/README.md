@@ -2,6 +2,8 @@
 
 The [DVC](../01-dvc/README.md), [MLflow](../02-mlflow/README.md), and [monitoring](../03-monitoring/README.md) modules share image preparation and scoring code. The workshop entry points preserve the commands in each exercise.
 
+![Shared Python modules and the modules that use them](assets/pipeline.png)
+
 ## Module Reference
 
 | Module | Purpose |

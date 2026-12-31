@@ -2,6 +2,8 @@
 
 Containerize the FastAPI inference service alongside Prometheus to scrape request counts by outcome, inference latency histograms, and anomaly score distributions.
 
+![FastAPI metrics scraped by Prometheus](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [monitoring environment installation](../../README.md#installation).
