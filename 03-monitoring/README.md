@@ -1,53 +1,60 @@
-# 03 · Phục vụ model và giám sát
+# 03 — Model Serving & Observability (Monitoring)
 
-[Phần 01](../01-dvc/README.md) quản lý ảnh đầu vào. [Phần 02](../02-mlflow/README.md) đăng ký model và xuất bundle của champion. API mở trực tiếp `02-mlflow/runtime/outputs/deployment/bundle` khi khởi động. Có thể tắt MLflow UI sau khi export.
+[DVC](../01-dvc/README.md) records the dataset version. [MLflow](../02-mlflow/README.md) exports the champion model and validation scores. FastAPI loads both files from `02-mlflow/runtime/outputs/deployment/bundle/` at startup and can continue serving after the MLflow UI stops.
 
-## Cài đặt và chạy
+## Integrated Setup
 
-Từ root của bản clone, dùng Python 3.12 và Git. Nếu đã cài môi trường theo [README chính](../README.md#installation), chỉ cần kích hoạt lại trong terminal mới. Trên Linux dùng `source .venv/bin/activate`.
+Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+```bash
 python pipeline.py all
 python pipeline.py serve
 ```
 
-Nếu đã có deployment, thay all bằng test để tránh tạo version mới. Mở terminal thứ hai tại root với cùng môi trường.
+If a deployment already exists, replace `all` with `test` to keep the current model version. Open [the health endpoint](http://127.0.0.1:8000/health) and verify the returned model and dataset identifiers.
+
+## Compare Normal and Shifted Traffic
+
+Open a second PowerShell terminal and activate the same environment.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
 python shared/send.py --source 01-dvc/workspace/data/raw/validation/good --count 60
 curl.exe -f http://127.0.0.1:8000/report -o normal.html
+
 python shared/send.py --source 01-dvc/workspace/data/raw/validation/good --factor 1.8 --count 60
 curl.exe -f http://127.0.0.1:8000/report -o drift.html
 ```
 
-Mở hai file trong trình duyệt và so sánh phân phối brightness, score. POST /predict nhận bytes ảnh trực tiếp. HTTP 400 báo sai định dạng. GET /report trả 409 cho đến khi đủ 50 dự đoán hợp lệ. Sau đó API dùng 50 ảnh gần nhất. Tại /metrics/, ad_drift bằng -1 khi chờ, 0 khi chưa phát hiện thay đổi, 1 khi p-value KS dưới 0,01. Cảnh báo theo cửa sổ và nhãn flagged của từng ảnh có ý nghĩa khác nhau.
+Open both reports and compare the brightness and anomaly score distributions. The `flagged` field describes one image. The `ad_drift` gauge compares the latest 50 predictions with the validation reference using a two-sample Kolmogorov–Smirnov test.
 
-## Chạy kèm hệ thống quan sát
+| Signal | Interpretation |
+| --- | --- |
+| HTTP 400 on `POST /predict` | Send raw image bytes in a supported format. |
+| HTTP 409 on `GET /report` | The service needs 50 valid predictions before generating a report. |
+| `ad_drift = -1` | The observation window is still filling. |
+| `ad_drift = 0` | The test did not detect a shift at the configured significance level. |
+| `ad_drift = 1` | The feature distribution has shifted (p-value below 0.01). Investigate before retraining. |
 
-Dừng serve bằng Ctrl+C. Bật Docker với Linux containers, BuildKit và Compose v2.17+ rồi chạy từ root.
+## Docker Compose
 
-```powershell
+Stop the local API with Ctrl+C. Use Linux containers, BuildKit, and Docker Compose v2.17 or later for the shared build context.
+
+```bash
 python pipeline.py stack
 docker compose -f 03-monitoring/05-drift/compose.yaml ps
 ```
 
-Gửi lại ảnh. Mở Grafana /d/mvtec, xem request rate, độ trễ và ad_drift. Trong Explore chọn Loki, truy vấn `{job="detector"}`. Khi chạy serve cục bộ, mặc định chỉ in JSON ra terminal. Stack dùng Loki qua mạng Docker. Sau khi đổi model, chạy lại stack để nạp phiên bản mới.
+Send traffic again, check [Prometheus targets](http://127.0.0.1:9090/targets), and open the [Grafana dashboard](http://127.0.0.1:3000/d/mvtec). In **Explore**, select Loki and query `{job="detector"}`. Local serving prints JSON to the terminal. The Compose stack also sends events to Loki.
 
-Dừng bằng `docker compose -f 03-monitoring/05-drift/compose.yaml down`. Các bài bên dưới dùng bundle riêng nếu gọi Compose trực tiếp. Khi tích hợp hãy dùng pipeline.py stack để mount đúng bundle MLflow.
+Run `python pipeline.py stack` again after deploying a new version. To stop the stack, run the following command.
 
----
-
-## Workshop reference · bài thực hành riêng
-
-This module serves a versioned anomaly detection bundle (`bundle/`) behind FastAPI and layers production observability across five progressive stages using Prometheus, Grafana, Loki, and Evidently AI.
+```bash
+docker compose -f 03-monitoring/05-drift/compose.yaml down
+```
 
 ## Progressive Stages
 
-Each directory uses the repository-level shared/ code and incrementally adds one observability capability:
+Each standalone stage adds one capability. Running Compose directly uses the local stage bundle by default.
 
 | Stage | Directory | Services Included | Capability Added |
 | --- | --- | --- | --- |
@@ -68,7 +75,7 @@ All Docker Compose bindings are restricted to `127.0.0.1`:
 | Grafana | `http://127.0.0.1:3000` | Provisioned dashboard (`/d/mvtec`) and LogQL Explore |
 | Loki | `http://127.0.0.1:3100` | Structured log aggregation (`/ready`) |
 
-## Prerequisites
+## Standalone Prerequisites
 
 - Complete the [monitoring virtual environment installation](../README.md#installation).
 - Start Docker Desktop (or Docker Engine) with Linux containers for stages `02-metrics` through `05-drift`.

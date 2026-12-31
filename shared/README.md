@@ -1,16 +1,31 @@
-# Mã dùng chung
+# Shared Python Modules
 
-[Phần 01](../01-dvc/README.md) chuẩn bị ảnh, [phần 02](../02-mlflow/README.md) huấn luyện và [phần 03](../03-monitoring/README.md) phục vụ dự đoán. Ba phần cùng dùng detector để tránh sai lệch tiền xử lý và công thức tính điểm.
+The [DVC](../01-dvc/README.md), [MLflow](../02-mlflow/README.md), and [monitoring](../03-monitoring/README.md) modules share image preparation and scoring code. The workshop entry points preserve the commands in each exercise.
 
-Cài môi trường như [hướng dẫn ở root](../README.md#installation). Không cần cài shared thành package độc lập. Chạy lệnh từ root.
+## Module Reference
 
-| File | Vai trò |
+| Module | Purpose |
 | --- | --- |
-| detector.py | Hàm features và predict. MLflow sao chép chính file này vào gói PyFunc. |
-| prepare.py | Tạo ảnh demo hoặc nhập một category từ thư mục ảnh. |
-| baseline.py | Huấn luyện và xuất bundle riêng cho các bài DVC 03–05. |
-| metrics_api.py | FastAPI dùng ở bài metrics và dashboard. |
-| demo.py | Tạo bundle giả lập trong thư mục hiện hành cho bài API độc lập. |
-| send.py | Gửi ảnh qua HTTP và điều chỉnh độ sáng để mô phỏng drift. |
+| [detector.py](detector.py) | Extract grayscale features and calculate brightness and anomaly scores. MLflow packages this file with the PyFunc model. |
+| [prepare.py](prepare.py) | Generate synthetic images or import one MVTec AD 2 category. |
+| [baseline.py](baseline.py) | Train and export the standalone detector for DVC stages 03–05. |
+| [metrics_api.py](metrics_api.py) | Serve the FastAPI application used in the metrics and dashboard exercises. |
+| [demo.py](demo.py) | Generate a synthetic bundle in the current directory for standalone API tests. |
+| [send.py](send.py) | Send HTTP requests with optional brightness adjustments. |
 
-Các file cùng tên trong thư mục bài là điểm vào tương thích với lệnh cũ. Sửa thuật toán ở đây rồi chạy `python pipeline.py all`. Với một API đã mở, thử `python shared/send.py --count 2`. Khi dùng Docker Compose, BuildKit đọc shared từ build context tên common. Không cần copy file thủ công.
+## Setup and Verification
+
+Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root. The shared modules require no separate installation.
+
+```bash
+python pipeline.py all
+python pipeline.py serve
+```
+
+In a second terminal, send two requests to the running API.
+
+```bash
+python shared/send.py --count 2
+```
+
+After changing the scoring algorithm, rebuild the model package and rerun the tests with `python pipeline.py all`. Restart the API to load the new bundle. Docker Compose exposes this directory to BuildKit through the `common` build context.

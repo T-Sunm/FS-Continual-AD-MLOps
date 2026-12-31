@@ -1,46 +1,46 @@
-# 01 · Quản lý dữ liệu bằng DVC
+# 01 — Data & Pipeline Versioning (DVC)
 
-Phần đầu tạo snapshot cố định cho một nhóm sản phẩm. MLflow đọc trực tiếp thư mục này nên cả quá trình huấn luyện và kiểm tra API cùng dùng một phiên bản ảnh.
+This module implements reproducible data management, model fitting, and artifact storage for [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2) using Git and DVC.
 
-## Cài đặt và chạy
+The integrated pipeline writes a single snapshot to `01-dvc/workspace/data/`. [MLflow](../02-mlflow/README.md) reads the images and DVC pointer directly from this directory.
 
-Từ root của bản clone, dùng Python 3.12 và Git. Nếu đã cài môi trường theo [README chính](../README.md#installation), chỉ cần kích hoạt lại trong terminal mới. Trên Linux dùng `source .venv/bin/activate`.
+## Integrated Setup
+
+Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 python pipeline.py data
 python -m dvc --cd 01-dvc/workspace status data/raw.dvc
 ```
 
-Lần đầu lệnh data khởi tạo DVC local với `--no-scm`, tạo dữ liệu tổng hợp và ghi pointer `workspace/data/raw.dvc`. Mở file này để xem md5 của thư mục, dung lượng và số file. Bản demo mặc định gồm 256 ảnh và category.txt. Sau khi add, trạng thái DVC phải sạch. Pointer và cache của demo nằm trong workspace bị Git bỏ qua. Các bài bên dưới hướng dẫn phiên bản hóa pointer bằng Git và đưa dữ liệu lên remote.
+The first command initializes a local DVC workspace with `--no-scm` and records the snapshot. The default demo contains 64 images in each split and one `category.txt` file. Inspect `workspace/data/raw.dvc` for the directory hash, byte size, and file count. DVC should report that the data is up to date.
 
-## Đưa dữ liệu thật vào
+## Dataset Layout
 
-Ở lần tạo đầu tiên, thay lệnh data bằng `python pipeline.py data --source "D:/mvtec/apple" --limit 100`. Thư mục nguồn cần có bố cục sau.
+For a real dataset, point `--source` at a single category directory on the first run.
 
 ```text
-apple/
-  train/good/        ảnh bình thường để tạo mẫu
-  validation/good/   ảnh bình thường để đặt ngưỡng và đo drift
-  test_public/good/  ảnh bình thường để kiểm tra
-  test_public/bad/   ảnh có lỗi để kiểm tra
+can/
+├── train/good/        Normal images used to build the prototype
+├── validation/good/   Normal images used to calibrate the threshold
+├── test_public/good/  Normal evaluation images
+└── test_public/bad/   Anomalous evaluation images
 ```
 
-Script chọn tối đa limit file mỗi tập theo thứ tự tên và sao chép vào `workspace/data/raw`. Giữ ít nhất 50 ảnh validation khác nhau và đủ ảnh train sau khi loại trùng. Có thể dùng PNG, JPG, JPEG, BMP hoặc TIFF. Dùng tên nhóm sản phẩm đơn giản, ví dụ apple hoặc metal_part.
+```powershell
+python pipeline.py data --source "D:\mvtecad2\can" --limit 100
+```
 
-Nếu đổi nguồn, đổi tên workspace cũ trước để giữ cache. Nếu chủ động sửa ảnh trong snapshot, xem lại thay đổi trước khi chạy `python pipeline.py data` để cập nhật pointer. Chạy tiếp [phần 02](../02-mlflow/README.md) bằng `python pipeline.py train`. Các bài 03–05 bên dưới còn hỗ trợ train baseline riêng, sử dụng raw/ ở thư mục bài và run_id local.
+The importer selects up to the specified limit per split in sorted path order. Supported formats include PNG, JPEG, BMP, and TIFF. Keep at least 50 distinct validation images and enough unique training images for the configured number of shots.
 
----
+> [!IMPORTANT]
+> Archive the existing `workspace/` before changing sources. For intentional edits to an existing snapshot, review the changes before running `python pipeline.py data` again. This updates the DVC pointer.
 
-## Workshop reference · bài thực hành riêng
-
-This module implements reproducible data management, model fitting, and artifact storage for [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2) using Git and DVC.
+Run `python pipeline.py train` to continue to [experiment tracking](../02-mlflow/README.md). The local workspace is ignored by Git. The exercises below show how to track pointers in Git and recover snapshots from remotes.
 
 ## Progressive Stages
 
-Each directory uses the repository-level shared/ code and builds on the previous stage:
+The standalone exercises build on one another. Follow each guide to copy the stage and its shared dependencies into an isolated workspace.
 
 | Stage | Directory | Capability Added |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Each directory uses the repository-level shared/ code and builds on the previous
 | 4 | [`04-local/`](04-local/README.md) | Local filesystem DVC remote push, pull, and clean-clone reproduction |
 | 5 | [`05-s3/`](05-s3/README.md) | Amazon S3 remote storage and automated execution (`run.ps1`) |
 
-## Prerequisites
+## Standalone Setup
 
 Install the shared DVC virtual environment from the repository root before running any stage:
 
@@ -66,9 +66,9 @@ python -m venv .venv-dvc
 ./.venv-dvc/Scripts/python.exe -m pip install -r 01-dvc/requirements.txt
 ```
 
-## Outputs for Downstream Stages
+## Standalone Pipeline Outputs
 
-Running `03-fit`, `04-local`, or `05-s3` produces the following standalone artifacts compatible with [`02-mlflow`](../02-mlflow/README.md) and [`03-monitoring`](../03-monitoring/README.md):
+Running `03-fit`, `04-local`, or `05-s3` produces a baseline bundle with `run_id=local`. These exercises use `raw/` inside the stage workspace.
 
 | Artifact | Purpose |
 | --- | --- |
