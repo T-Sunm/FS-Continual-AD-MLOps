@@ -3,12 +3,12 @@
 /.ipynb_checkpoints/
 /01-tracking/.ipynb_checkpoints/
 
-# Local research materials, including transcripts
-/docs/research/
-
 **/.ipynb_checkpoints/
 /outputs/deployment/
 
 # LaTeX intermediate files
 /docs/latex/build/*
 !/docs/latex/build/reading.pdf
+
+# Local diagram backups
+*.drawio.bkp
