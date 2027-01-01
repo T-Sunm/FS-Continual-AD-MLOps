@@ -5,6 +5,8 @@ stages:
       - raw
       - train.py
       - detector.py
+      - ../../shared/detector.py
+      - ../../shared/baseline.py
     params:
       - shots
       - quantile

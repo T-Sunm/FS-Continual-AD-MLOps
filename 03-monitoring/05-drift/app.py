@@ -48,6 +48,8 @@ def load_bundle(folder: Path) -> tuple[dict, np.ndarray, dict, pd.DataFrame]:
         raise ValueError(f"Need at least {WINDOW_SIZE} finite normal reference rows.")
 
     identity = {k: str(model[k]) for k in ("category", "run_id", "data_id")}
+    if "model_version" in model:
+        identity["model_version"] = str(model["model_version"])
     return model, center, identity, ref
 
 
@@ -71,6 +73,8 @@ window: deque[dict[str, float]] = deque(maxlen=WINDOW_SIZE)
 
 def publish(line: str) -> None:
     loki_url = os.getenv("LOKI", "http://localhost:3100").rstrip("/")
+    if not loki_url:
+        return
     payload = {
         "streams": [
             {

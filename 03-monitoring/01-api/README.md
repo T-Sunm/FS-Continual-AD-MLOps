@@ -2,6 +2,8 @@
 
 Serve a single-category anomaly detection bundle via FastAPI with schema validation, health metadata, and raw-image prediction.
 
+![FastAPI inference API request and response flow](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [monitoring environment installation](../../README.md#installation).

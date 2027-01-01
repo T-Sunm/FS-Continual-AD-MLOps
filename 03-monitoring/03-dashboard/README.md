@@ -2,6 +2,8 @@
 
 Add auto-provisioned Grafana on top of FastAPI and Prometheus to visualize request throughput, p95 latency, mean anomaly score, and flagged fraction in real time.
 
+![Grafana dashboard on top of Prometheus and FastAPI](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [monitoring environment installation](../../README.md#installation).

@@ -1,37 +1,136 @@
 # FS-Continual-AD-MLOps
 
-An end-to-end MLOps pipeline for visual anomaly detection on [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2). The project separates data versioning, experiment tracking and model registry, and production observability into three modular stages:
+An end-to-end MLOps workshop for few-shot visual anomaly detection on [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2). Track an image dataset with DVC, register a detector in MLflow, and trace a FastAPI prediction back to its training run and dataset version.
 
-```text
-01-dvc (Data & Artifact Versioning)
-        │
-        ├──▶ 02-mlflow (Tracking, Registry & Export Contract)
-        │             │
-        ▼             ▼
-03-monitoring (FastAPI, Prometheus, Grafana, Loki & Evidently AI)
+![End-to-end pipeline across DVC, MLflow, and monitoring](assets/pipeline.png)
+
+[Installation](#installation) · [Quick Start](#quick-start) · [Pipeline Commands](#pipeline-commands) · [Workshop Modules](#workshop-modules)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["01 · DVC"] -->|Image snapshot and DVC hash| B["02 · MLflow"]
+    B -->|Champion bundle| C["03 · FastAPI"]
+    C --> D[Prometheus]
+    C --> E[Loki]
+    D --> F[Grafana]
+    E --> F
+    C --> G[Evidently]
 ```
 
-- **Data & Pipeline Versioning (`01-dvc`)**: Tracks MVTec AD 2 category snapshots, training parameters, SHA-256 data manifests, metrics, and exported model bundles with Git, DVC, local storage, and Amazon S3.
-- **Experiment Tracking & Model Registry (`02-mlflow`)**: Interface specification defining the upstream DVC input contract, MLflow tracking/registry workflow, and downstream serving bundle contract.
-- **Serving & Monitoring (`03-monitoring`)**: Serves one product category per FastAPI process and observes service health, latency, prediction scores, structured logs, and distribution drift via Prometheus, Grafana, Loki, and Evidently AI.
-
-> **Baseline Model Scope**: The included CPU detector computes a grayscale 16x16 prototype from a few normal training images and flags test images whose mean absolute deviation exceeds a validation quantile threshold. It serves as a deterministic, lightweight baseline for full MLOps pipeline integration without requiring GPU hardware.
-
-Because `01-dvc` exports a schema-compliant `bundle/` directly, `03-monitoring` can run immediately against DVC outputs without waiting for an MLflow server, S3 bucket, or dataset download.
-
----
-
-## Repository Structure
-
-| Component | Directory | Description |
+| Directory | Responsibility | Output |
 | --- | --- | --- |
-| Data Versioning | [`01-dvc/`](01-dvc/README.md) | Five progressive DVC stages from Git/DVC fundamentals to S3-backed automated pipelines |
-| Tracking & Registry | [`02-mlflow/`](02-mlflow/README.md) | Upstream/downstream contracts and implementation specification for MLflow integration |
-| Serving & Monitoring | [`03-monitoring/`](03-monitoring/README.md) | Five progressive monitoring stages from FastAPI serving to Prometheus, Grafana, Loki, and Evidently AI drift reports |
+| [01-dvc](01-dvc/README.md) | Prepare and version a single product category | Images and a DVC pointer |
+| [02-mlflow](02-mlflow/README.md) | Train, package, verify, and register the detector | Champion bundle and deployment metadata |
+| [03-monitoring](03-monitoring/README.md) | Serve predictions and monitor changes in incoming images | Metrics, logs, and drift reports |
+| [shared](shared/README.md) | Keep image preparation and scoring consistent across modules | Reusable Python functions and workshop utilities |
 
-### Progressive Stage Overview
+The CPU baseline averages four normal training images to form a 16 × 16 grayscale prototype. An image is flagged if its mean absolute deviation from the prototype exceeds the 95th percentile of normal validation scores. Adjust these defaults in [params.yaml](01-dvc/05-s3/params.yaml).
 
-Each numbered subdirectory is self-contained and incrementally adds one layer of the pipeline:
+## Installation
+
+Use Python 3.12 and Git. The integrated workflow reads the current Git commit, so run it from a clone. The synthetic demo runs locally without a GPU, AWS credentials, or a separate tracking server.
+
+```bash
+git clone https://github.com/ThuanNaN/FS-Continual-AD-MLOps.git
+cd FS-Continual-AD-MLOps
+```
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+**Linux and macOS**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Run the following commands from the repository root. Activate the same environment in each terminal. If PowerShell blocks activation, substitute `.\.venv\Scripts\python.exe` for `python`.
+
+## Quick Start
+
+### 1. Train and test the detector
+
+```bash
+python pipeline.py all
+```
+
+The first run generates 256 synthetic images, records the DVC snapshot, trains the detector, verifies PyFunc predictions, and publishes a local champion bundle. The integration tests finish with `PASS: DVC -> MLflow -> Monitoring`.
+
+> [!NOTE]
+> Each subsequent run records the current images and creates a new model version. To check an existing deployment without retraining, run `python pipeline.py test`.
+
+### 2. Inspect the training run
+
+```bash
+python pipeline.py ui
+```
+
+Open [MLflow](http://127.0.0.1:5000), select **mvtec-demo**, and inspect the training parameters and validation metrics. Under **Models**, find the version of **local-ad-demo** assigned to the **champion** alias.
+
+### 3. Serve and verify the model
+
+In a second terminal, start the API.
+
+```bash
+python pipeline.py serve
+```
+
+Open [API documentation](http://127.0.0.1:8000/docs). Compare [the health response](http://127.0.0.1:8000/health) with `02-mlflow/runtime/outputs/deployment/deployment.json`.
+
+| API field | Deployment field | Meaning |
+| --- | --- | --- |
+| `run_id` | `training_run` | MLflow run that trained the detector |
+| `model_version` | `version` | Registered model version |
+| `data_id` | `data_id` | SHA-256 digest of the image manifest |
+
+### 4. Simulate drift
+
+In a third terminal, send normal images and open the [drift report](http://127.0.0.1:8000/report).
+
+```bash
+python shared/send.py --source 01-dvc/workspace/data/raw/validation/good --count 60
+```
+
+Increase the brightness of the same images, then refresh the report and inspect `ad_drift` in [Prometheus metrics](http://127.0.0.1:8000/metrics/).
+
+```bash
+python shared/send.py --source 01-dvc/workspace/data/raw/validation/good --factor 1.8 --count 60
+```
+
+Stop the API and MLflow UI with Ctrl+C in their respective terminals.
+
+## Pipeline Commands
+
+[The pipeline entry point](pipeline.py) supports the following stages.
+
+| Command | Behavior |
+| --- | --- |
+| `python pipeline.py data` | Create or update the DVC snapshot in `01-dvc/workspace/`. |
+| `python pipeline.py train` | Check the snapshot, train a model, register a version, and export the bundle. |
+| `python pipeline.py test` | Verify dataset identity, predictions, API errors, metrics, and drift reporting in process. |
+| `python pipeline.py all` | Run `data`, `train`, and `test` in order. |
+| `python pipeline.py ui` | Start the MLflow UI on port 5000. |
+| `python pipeline.py serve` | Start FastAPI on port 8000. |
+| `python pipeline.py stack` | Build and start FastAPI, Prometheus, Grafana, and Loki with Docker Compose. |
+
+For real images, follow the [dataset layout](01-dvc/README.md#dataset-layout) and start with a fresh workspace.
+
+```powershell
+python pipeline.py all --source "D:\mvtecad2\can" --limit 100
+```
+
+## Workshop Modules
+
+The individual exercises use separate environments and workspaces. Keep the repository-level `shared/` directory available. The linked guides cover setup, expected artifacts, and verification for each module.
 
 | Stage | Data Versioning (`01-dvc`) | Serving & Monitoring (`03-monitoring`) |
 | --- | --- | --- |
@@ -41,173 +140,27 @@ Each numbered subdirectory is self-contained and incrementally adds one layer of
 | 04 | [Local filesystem remote storage](01-dvc/04-local/README.md) | [Structured prediction logs with Loki](03-monitoring/04-logs/README.md) |
 | 05 | [Amazon S3 remote and automation](01-dvc/05-s3/README.md) | [KS drift gauges and Evidently AI reports](03-monitoring/05-drift/README.md) |
 
----
+For experiment tracking, model registration, retraining, and rollback, follow the [nine MLflow notebooks](02-mlflow/README.md#notebook-workflow) in order.
 
-## Prerequisites
-
-- **Python 3.12**
-- **Git 2.23+** (with `user.name` and `user.email` configured for commits)
-- **PowerShell** (Windows PowerShell 5.1 or PowerShell 7+)
-- **Docker & Docker Compose v2** with Linux containers (required for `03-monitoring/02-metrics` through `03-monitoring/05-drift`)
-
----
-
-## Installation
-
-Run each command below sequentially from the parent directory where you want to store the repository.
-
-### 1. Clone the repository
-
-```powershell
-git clone https://github.com/ThuanNaN/FS-Continual-AD-MLOps.git
-```
-
-### 2. Enter the repository root
-
-```powershell
-Set-Location FS-Continual-AD-MLOps
-```
-
-### 3. Create the DVC virtual environment
+<details>
+<summary>Install the standalone workshop environments on Windows</summary>
 
 ```powershell
 python -m venv .venv-dvc
-```
-
-### 4. Install DVC pipeline dependencies
-
-```powershell
-./.venv-dvc/Scripts/python.exe -m pip install -r 01-dvc/requirements.txt
-```
-
-### 5. Create the monitoring virtual environment
-
-```powershell
+.\.venv-dvc\Scripts\python.exe -m pip install -r 01-dvc/requirements.txt
+python -m venv .venv-mlflow
+.\.venv-mlflow\Scripts\python.exe -m pip install -r 02-mlflow/requirements.txt
 python -m venv .venv-monitor
+.\.venv-monitor\Scripts\python.exe -m pip install -r 03-monitoring/05-drift/requirements.txt
 ```
 
-### 6. Install monitoring service dependencies
+</details>
 
-```powershell
-./.venv-monitor/Scripts/python.exe -m pip install -r 03-monitoring/05-drift/requirements.txt
-```
+## Operational Notes
 
----
-
-## End-to-End Quick Start
-
-This walkthrough executes the complete DVC pipeline in an isolated temporary workspace (using deterministic synthetic images) and serves the resulting bundle directly through the drift-enabled FastAPI service. To use real MVTec AD 2 data, replace `demo` with the path to a single category folder (for example, `D:\mvtecad2\can`).
-
-### Part A: Generate a versioned bundle with DVC
-
-1. Activate the DVC environment from the repository root:
-
-```powershell
-./.venv-dvc/Scripts/Activate.ps1
-```
-
-2. Create a clean workspace path outside the Git repository:
-
-```powershell
-$workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
-```
-
-3. Copy the complete DVC pipeline template into the workspace:
-
-```powershell
-Copy-Item ./01-dvc/05-s3 $workspace -Recurse
-```
-
-4. Switch into the workspace directory:
-
-```powershell
-Push-Location $workspace
-```
-
-5. Run the automated pipeline to prepare data, track `raw/`, fit the model, and export `bundle/`:
-
-```powershell
-./run.ps1 -Source demo
-```
-
-6. Inspect the computed evaluation metrics:
-
-```powershell
-Get-Content metrics.json
-```
-
-7. Return to the repository root:
-
-```powershell
-Pop-Location
-```
-
-8. Deactivate the DVC environment:
-
-```powershell
-deactivate
-```
-
-### Part B: Start the inference and drift API
-
-1. Activate the monitoring environment:
-
-```powershell
-./.venv-monitor/Scripts/Activate.ps1
-```
-
-2. Point the service to the bundle exported by DVC:
-
-```powershell
-$env:BUNDLE = "$workspace/bundle"
-```
-
-3. Enter the full monitoring service directory:
-
-```powershell
-Set-Location ./03-monitoring/05-drift
-```
-
-4. Run the integration test suite against the bundle:
-
-```powershell
-python -m unittest -q
-```
-
-5. Start the FastAPI server (when running without Docker Compose, failed Loki log deliveries are safely counted in `ad_log_errors_total`):
-
-```powershell
-python -m uvicorn app:app --port 8000
-```
-
-### Part C: Send traffic and export an Evidently AI drift report
-
-Open a **second PowerShell terminal** at the repository root and run each step:
-
-1. Verify service health and loaded model identity:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-```
-
-2. Send 60 brightness-shifted images to trigger distribution drift:
-
-```powershell
-./.venv-monitor/Scripts/python.exe ./03-monitoring/05-drift/send.py --count 60 --factor 1.8
-```
-
-3. Download the generated Evidently AI HTML drift report:
-
-```powershell
-curl.exe -f http://127.0.0.1:8000/report -o drift.html
-```
-
-4. Stop Uvicorn with `Ctrl+C` in the first terminal before launching the full Docker Compose stack (Prometheus, Grafana, Loki, and FastAPI) described in [`03-monitoring/05-drift/README.md`](03-monitoring/05-drift/README.md).
-
----
-
-## Security & Operational Notes
-
-- Keep raw datasets, AWS credentials, `.env` files, and runtime artifacts outside Git (see [`.gitignore`](.gitignore)).
-- Never hardcode AWS keys inside tracked scripts or DVC configuration files; always use `--local` DVC remotes and AWS profiles or environment variables.
-- All Docker Compose ports bind strictly to `127.0.0.1` for local operation.
+- Stop the local API before starting the [Docker stack](03-monitoring/README.md#docker-compose). Both bind to port 8000.
+- Restart the API after replacing a bundle. Run only one deployment writer at a time.
+- The local workflow promotes a model after checking prediction parity and bundle integrity. Evaluate model quality separately before production use.
+- Investigate drift alerts and review labels before retraining. The monitoring service does not trigger training automatically.
+- Back up `01-dvc/workspace/` and `02-mlflow/runtime/` to preserve local data and model history. Git ignores both directories.
+- Keep credentials outside Git and load MLflow packages only from trusted sources.

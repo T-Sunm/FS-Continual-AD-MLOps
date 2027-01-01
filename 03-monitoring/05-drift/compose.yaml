@@ -1,8 +1,11 @@
 services:
   api:
-    build: .
+    build:
+      context: .
+      additional_contexts:
+        common: ../../shared
     ports: ["127.0.0.1:8000:8000"]
-    volumes: ["./bundle:/app/bundle:ro"]
+    volumes: ["${BUNDLE_DIR:-./bundle}:/app/bundle:ro"]
     environment:
       LOKI: http://loki:3100
   prometheus:

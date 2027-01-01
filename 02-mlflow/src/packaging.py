@@ -1,4 +1,4 @@
-"""PyFunc packaging and parity checks introduced in Notebook 03."""
+"""PyFunc packaging and parity checks introduced in 02-models/01-mlflow-models.ipynb."""
 import base64
 import json
 import subprocess
@@ -42,7 +42,7 @@ def log_candidate(root, source_run_id, input_example):
     with TemporaryDirectory() as tmp:
         code = Path(tmp) / "src"
         code.mkdir()
-        copy2(root / "src/detector.py", code)
+        copy2(root.parent / "shared/detector.py", code)
         state = mlflow.artifacts.download_artifacts(artifact_uri=source_uri, dst_path=tmp)
         info = mlflow.pyfunc.log_model(
             name="anomaly-detector",
@@ -84,7 +84,7 @@ def isolated_predictions(root, package, batch):
 
 
 def verify_package(root, model_uri, bundle, batch, names):
-    detector_path = root / "src/detector.py"
+    detector_path = root.parent / "shared/detector.py"
     raw = root / "data/raw"
     package = Path(mlflow.artifacts.download_artifacts(artifact_uri=model_uri)).resolve()
     metadata = mlflow.models.Model.load(str(package / "MLmodel"))

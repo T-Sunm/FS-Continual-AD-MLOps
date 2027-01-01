@@ -2,6 +2,8 @@
 
 Define a parameterized DVC pipeline (`dvc.yaml` + `params.yaml`) that fits the baseline anomaly detector, records SHA-256 input manifests, tracks evaluation metrics, and exports a serving-ready `bundle/`.
 
+![DVC fit stage inputs and outputs](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).
@@ -28,6 +30,10 @@ $workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
 3. Copy this stage into the workspace:
 
 ```powershell
+$lab = $workspace
+$workspace = Join-Path $lab "01-dvc/stage"
+New-Item -ItemType Directory -Path "$lab/01-dvc" -Force | Out-Null
+Copy-Item ./shared "$lab/shared" -Recurse
 Copy-Item ./01-dvc/03-fit $workspace -Recurse
 ```
 

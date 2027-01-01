@@ -2,6 +2,8 @@
 
 Complete observability stack combining FastAPI, Prometheus, Grafana, Loki, rolling two-sample Kolmogorov-Smirnov (KS) drift gauges, and on-demand Evidently AI HTML drift reports.
 
+![Full monitoring stack with KS drift detection and Evidently report](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [monitoring environment installation](../../README.md#installation).

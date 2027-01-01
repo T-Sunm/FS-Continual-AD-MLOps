@@ -12,3 +12,6 @@ mlruns/
 .dvc/cache/
 .dvc/tmp/
 .dvc/config.local
+
+/01-dvc/workspace/
+/02-mlflow/runtime/

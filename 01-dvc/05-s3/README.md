@@ -2,6 +2,8 @@
 
 Automate snapshot ingestion, DVC pipeline execution, and artifact publishing to either a local filesystem remote or Amazon S3.
 
+![Amazon S3 remote pipeline with run.ps1 and clean-clone recovery](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).
@@ -29,6 +31,10 @@ $workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
 3. Copy this stage into the workspace:
 
 ```powershell
+$lab = $workspace
+$workspace = Join-Path $lab "01-dvc/stage"
+New-Item -ItemType Directory -Path "$lab/01-dvc" -Force | Out-Null
+Copy-Item ./shared "$lab/shared" -Recurse
 Copy-Item ./01-dvc/05-s3 $workspace -Recurse
 ```
 

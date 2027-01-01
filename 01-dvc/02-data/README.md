@@ -2,6 +2,8 @@
 
 Ingest a bounded subset of one MVTec AD 2 product category (or a deterministic synthetic fixture) and version the `raw/` directory with DVC without mutating the original source data.
 
+![Dataset snapshot pipeline from source images to raw.dvc](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [DVC environment installation](../../README.md#installation).
@@ -33,6 +35,10 @@ $workspace = Join-Path $env:TEMP ("mvtec-" + [guid]::NewGuid())
 3. Copy this stage into the workspace:
 
 ```powershell
+$lab = $workspace
+$workspace = Join-Path $lab "01-dvc/stage"
+New-Item -ItemType Directory -Path "$lab/01-dvc" -Force | Out-Null
+Copy-Item ./shared "$lab/shared" -Recurse
 Copy-Item ./01-dvc/02-data $workspace -Recurse
 ```
 

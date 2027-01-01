@@ -1,145 +1,44 @@
 # 02 — Experiment Tracking & Model Registry (MLflow)
 
-**Start here:** [Part 2 — Experiment management](01-tracking/README.md) covers local setup, tracking, comparison, final evaluation and replay. Run notebooks 01 through 09 in order using the same Python 3.12 kernel.
+[Data versioning](../01-dvc/README.md) provides the images and DVC pointer. This module records experiments, packages a PyFunc model, and exports the registered champion for [serving and monitoring](../03-monitoring/README.md).
 
-| Notebooks | Workflow |
+![MLflow module pipeline and notebook workflow](assets/pipeline.png)
+
+## Integrated Setup
+
+Complete the [installation](../README.md#installation) and activate the Python 3.12 environment. Run these commands from the repository root.
+
+```bash
+python pipeline.py data
+python pipeline.py train
+python pipeline.py ui
+```
+
+Skip the first command if the snapshot is ready. Training stops if DVC detects unrecorded changes. The integrated workflow reads `01-dvc/workspace/data/raw/` and [training parameters](../01-dvc/05-s3/params.yaml). It stores tracking metadata in `runtime/tracking.db` and artifacts in `runtime/mlruns/`.
+
+## Verify a Model Version
+
+1. Open [MLflow](http://127.0.0.1:5000) and select the **mvtec-demo** experiment. For real data, replace `demo` with the category name.
+2. Inspect the **4-shot** training run. Compare `raw_dvc_hash` with the DVC pointer and review `git_sha`, `data_id`, `threshold`, and `n_validation`. The training code removes duplicate images across splits, giving validation images priority.
+3. Open **package-and-check**. The PyFunc model receives an `image_base64` column. Its brightness, score, and label must agree with the shared detector on four validation images. Check that `parity_images` equals 4.
+4. Under **Models**, inspect the **champion** alias for **local-ad-demo**. The local workflow selects the newly verified version. The notebooks in `04-lifecycle` cover quality comparisons and rollback.
+5. Compare `training_run`, `evidence_run`, `dvc_hash`, and `version` in `runtime/outputs/deployment/deployment.json` with the corresponding runs and registry entry. Run `python pipeline.py test` in a separate terminal to verify the export.
+
+## Experiment Lineage
+
+| Run data | Fields and artifacts |
 | --- | --- |
-| 01-02 | Generate the demo snapshot and select a detector using validation data. |
-| 03-04 | Package the detector and register a verified version on port 5000. |
-| 05-06 | Simulate drift, compare versions, rehearse rollback and export the bundle. |
-| 07-09 | Use the separate shared server on port 5001 for tracking and registry review. |
+| Source | `git_sha`, `source_dirty`, `raw_dvc_hash`, `data_id`, category, and dependency versions |
+| Configuration | `shots`, `quantile`, and `params.yaml` |
+| Validation | Threshold, sample counts, score statistics, and fit duration |
+| Reproduction | `manifest.json`, `raw.dvc`, `selected_images.json`, `splits.json`, detector source, and requirements |
+| Model | Candidate bundle, PyFunc signature, and registered version |
 
-Use a fresh clone on a working branch. Keep Git history available and configure your Git identity. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on PATH for the isolated package checks. Notebook 05 changes the demo data from V1 to V2 and asks you to commit the new DVC pointer locally. Keep this exercise commit on your working branch.
+The PyFunc signature uses `image_base64` as input and returns `brightness`, `score`, and `is_anomaly`. FastAPI accepts raw image bytes and returns the decision as a Boolean `flagged` field.
 
-Before Notebook 07, start Docker with Compose available. From `02-mlflow/05-collaboration`, run the following commands once for a new checkout. The example credentials are for local practice only.
+## Deployment Contract
 
-```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-docker compose up -d
-docker compose ps
-```
-
-Wait for the tracking server to respond at [port 5001](http://127.0.0.1:5001). Saved notebook outputs illustrate a previous execution. Your run IDs and timings will differ.
-
-This document defines the integration contract between [`01-dvc`](../01-dvc/README.md) (upstream data and pipeline versioning) and [`03-monitoring`](../03-monitoring/README.md) (downstream serving and observability). The DVC baseline produces a schema-compatible `bundle/` that can be served directly by `03-monitoring`.
-
----
-
-### Local workspace layout
-
-| Path | Purpose |
-| --- | --- |
-| `data/raw.dvc`, `data/raw/` | Git-tracked DVC pointer and local image snapshot |
-| `outputs/metrics.json` | Validation metrics tracked in Git |
-| `outputs/manifest.json`, `outputs/bundle/` | DVC-managed pipeline outputs |
-| `.mlflow/mlflow.db`, `.mlflow/artifacts/` | Local tracking database and artifact storage, ignored by Git |
-
-The upstream paths below refer to the original DVC workspace. In this module, run commands from `02-mlflow/` and pass that directory as the workspace. MLflow artifact names and the exported bundle schema stay unchanged.
-
-## 1. Upstream Contract (Outputs Produced by `01-dvc`)
-
-Start from a clean Git commit of a populated DVC workspace (produced by `01-dvc/03-fit`, `01-dvc/04-local`, or `01-dvc/05-s3`) together with read access to its DVC remote URI.
-
-### Required upstream files
-
-| Artifact | Contract / Usage in MLflow |
-| --- | --- |
-| `raw.dvc` | DVC hash pointer identifying the exact dataset snapshot |
-| `dvc.lock` | Locked dependency, parameter, and output hashes from the DVC pipeline |
-| `raw/category.txt` | Product category name (single UTF-8 string, whitespace-trimmed) |
-| `raw/` | Image splits: `train/good`, `validation/good` (>= 50 images), `test_public/good`, `test_public/bad` |
-| `manifest.json` | Relative path to SHA-256 hash map of every file in `raw/`. Hashing the exact bytes of `manifest.json` with SHA-256 produces `data_id` |
-| `params.yaml` | Hyperparameters (`shots`, `quantile`) |
-| `detector.py`, `train.py` | Reference preprocessing, feature extraction, and scoring logic |
-| `metrics.json`, `bundle/` | Baseline evaluation metrics (`good_flag_rate`, `bad_flag_rate`) and reference bundle for parity verification |
-
-### Retrieving an upstream DVC snapshot (step by step)
-
-Run each command inside a clean clone of the populated DVC workspace with the DVC virtual environment active:
-
-1. Store the shared DVC remote URI in a shell variable:
-
-```powershell
-$url = Read-Host "DVC remote URI"
-```
-
-2. Configure the remote locally (keeps credentials and machine paths out of Git):
-
-```powershell
-dvc remote add --local -d upstream $url
-```
-
-3. Pull the tracked dataset snapshot and artifacts from the remote:
-
-```powershell
-dvc pull
-```
-
-4. Confirm that all local files match the committed `raw.dvc` and `dvc.lock` hashes:
-
-```powershell
-dvc status
-```
-
-5. Verify pipeline cache consistency without overwriting the snapshot:
-
-```powershell
-dvc repro
-```
-
-6. Inspect the baseline metrics recorded by DVC:
-
-```powershell
-dvc metrics show
-```
-
-Stop if the retrieved snapshot differs from the committed revision. Keep the source workspace unmodified and run each experiment configuration in an isolated working copy.
-
----
-
-## 2. MLflow Implementation Scope
-
-The `02-mlflow/` module should implement the following four components:
-
-### A. Tracking server and environment
-
-- Maintain a dedicated virtual environment with pinned `mlflow` dependencies (separate from `.venv-dvc` and `.venv-monitor`).
-- Run a local MLflow tracking server on port `5000` backed by a persistent SQLite metadata store and local artifact directory.
-- Read `MLFLOW_TRACKING_URI` from the environment and organize experiments by product category (for example, `mvtec-<category>`).
-
-### B. Experiment runner
-
-- Provide a CLI command accepting the DVC workspace path, `shots`, and `quantile`.
-- Log the following metadata on every run:
-  - **Tags**: source Git SHA, `raw.dvc` hash, `category`, `data_id`, dependency versions.
-  - **Parameters**: actual `shots`, `quantile`.
-  - **Metrics**: calibrated `threshold`, sample counts per split, fit duration (seconds), validation score summary statistics.
-  - **Artifacts**: `manifest.json`, `raw.dvc`, `params.yaml`, `requirements.txt`, `detector.py`, and the exported candidate `bundle/`.
-- Mark failed runs with status `FAILED` and block model registration on failure.
-
-### C. Candidate comparison and evaluation discipline
-
-- Sweep `shots` across `1`, `4`, and `8` (where available in `train/good`) at a fixed `quantile = 0.95`.
-- Separate candidate selection from public test evaluation: select the candidate using normal validation score stability and fit latency **before** evaluating on `test_public/`.
-- For the selected run only, compute and log `good_flag_rate` (false positive rate) and `bad_flag_rate` (recall), record the selection rationale, and tag the run with `final=true`.
-
-### D. Model Registry and bundle export
-
-- Package the detector as an MLflow `pyfunc` model accepting a DataFrame column named `image` containing base64-encoded PNG bytes and returning `brightness`, `score`, and `flagged`.
-- Register one Registered Model per product category. Assign alias `candidate` on registration and promote to `champion` after verification. Retain previous versions for rollback.
-- Provide an exporter CLI that:
-  1. Resolves a model alias (for example, `champion`) to its concrete registered version and MLflow `run_id`.
-  2. Downloads the run's bundle artifacts into a fresh output directory.
-  3. Writes the actual MLflow `run_id` into the exported `bundle/model.json` (replacing the `"local"` placeholder from DVC).
-  4. Validates the exported bundle against the [Bundle Schema](#3-downstream-contract-inputs-required-by-03-monitoring) below.
-  5. Writes export provenance metadata (model URI, version, source Git SHA, and file SHA-256 checksums) alongside the bundle.
-- Never store raw image datasets or AWS credentials inside MLflow tracking metadata.
-
----
-
-## 3. Downstream Contract (Inputs Required by `03-monitoring`)
-
-`03-monitoring` mounts or loads a single directory (`bundle/`) containing two files that must strictly conform to the schema below.
+The API loads `runtime/outputs/deployment/bundle/` at startup. The exported model includes `model_version`, which the API returns alongside the training run and dataset identifiers.
 
 ### Bundle Schema
 
@@ -150,7 +49,7 @@ The `02-mlflow/` module should implement the following four components:
 
 ### Preprocessing and Scoring Contract
 
-Both MLflow `pyfunc` inference and `03-monitoring` (`detector.py`) must implement identical preprocessing and scoring:
+MLflow packages [the shared detector](../shared/detector.py) so the API and PyFunc model use the same scoring steps:
 
 1. Convert the input image to 8-bit grayscale (`PIL.Image.convert("L")`).
 2. Resize to `16 x 16` using bilinear resampling (`Image.Resampling.BILINEAR`).
@@ -159,14 +58,47 @@ Both MLflow `pyfunc` inference and `03-monitoring` (`detector.py`) must implemen
 5. Compute `score = float(np.mean(np.abs(x - center)))`.
 6. Compute `flagged = score > threshold` (strict greater-than).
 
----
+## Notebook Workflow
 
-## 4. Acceptance Criteria
+Clone the full repository so the notebooks can import `shared/detector.py`. Install `02-mlflow/requirements.txt` in the notebook environment. You can skip the integrated setup above.
 
-Verify all five checks before promoting the MLflow integration:
+The standalone notebooks use their own `02-mlflow/data/raw/` snapshot and tracking server. Stop the integrated UI with Ctrl+C before starting the notebook server on port 5000.
 
-1. **Persistence & Reproducibility**: Restart the MLflow tracking server, retrieve a logged run, and reproduce its exact metrics from a clean DVC workspace.
-2. **Inference Parity**: Compare MLflow `pyfunc` predictions against `POST /predict` on the same images; require absolute score differences `<= 1e-6` and identical `flagged` outputs.
-3. **Decoupled Serving**: Confirm `GET /health` in `03-monitoring` returns the promoted MLflow `run_id`, and verify serving continues normally with the MLflow tracking server stopped.
-4. **Validation & Observability**: Confirm invalid schemas and missing `reference.csv` files are rejected at startup; submit 50 valid images, retrieve `GET /report`, and query the corresponding prediction logs in Loki by `run_id`.
-5. **Rollback**: Re-assign the `champion` alias to the previous model version, re-export `bundle/`, restart the monitoring API, and confirm `GET /health` reports the restored `run_id`.
+[Part 2 — Experiment management](01-tracking/README.md) covers local setup, tracking, comparison, final evaluation and replay. Use the same Python 3.12 kernel throughout. Follow the folders in order, starting with notebook 01 in each folder.
+
+| Folder | Notebooks in execution order | Workflow |
+| --- | --- | --- |
+| `01-tracking` | [01 Experiment Tracking](01-tracking/01-experiment-tracking.ipynb) → [02 Experiment Comparison](01-tracking/02-experiment-comparison.ipynb) | Generate the demo snapshot and select a detector on validation data. |
+| `02-models` | [01 MLflow Models](02-models/01-mlflow-models.ipynb) | Package the selected detector and verify its predictions. |
+| `03-registry` | [01 Model Registry](03-registry/01-model-registry.ipynb) | Register the verified model on port 5000 and trace its training run. |
+| `04-lifecycle` | [01 Data Drift and Retraining](04-lifecycle/01-data-drift-and-retraining.ipynb) → [02 Model Promotion and Rollback](04-lifecycle/02-model-promotion-and-rollback.ipynb) | Simulate drift, compare versions, rehearse rollback and export the bundle. |
+| `05-collaboration` | [01 Tracking Server](05-collaboration/01-tracking-server.ipynb) → [02 Multi-client Tracking](05-collaboration/02-multi-client-tracking.ipynb) → [03 Collaborative Registry](05-collaboration/03-collaborative-registry.ipynb) | Track runs and review models on the shared server on port 5001. |
+
+Use a fresh clone on a working branch. Keep Git history available and configure your Git identity. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on PATH for the isolated package checks. The first notebook in `04-lifecycle` changes the demo data from V1 to V2 and asks you to commit the new DVC pointer locally. Keep this exercise commit on your working branch.
+
+Before starting `05-collaboration`, start Docker with Compose available. From `02-mlflow/05-collaboration`, run the following commands once for a new checkout. The example credentials are for local practice only.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d
+docker compose ps
+```
+
+Wait for the tracking server to respond at [port 5001](http://127.0.0.1:5001). Saved notebook outputs illustrate a previous execution. Your run IDs and timings will differ.
+
+### Candidate Evaluation
+
+Compare one, four, and eight shots where the training split permits. Hold the quantile at 0.95 and select a candidate using validation score stability and fit latency. Reserve the public test split for final evaluation. Record the false positive rate (`good_flag_rate`) and recall (`bad_flag_rate`) with the selection rationale.
+
+### Restore a Standalone DVC Snapshot
+
+The standalone [DVC exercises](../01-dvc/README.md#progressive-stages) track `raw.dvc`, `dvc.lock`, and `params.yaml` in Git. To recover a baseline for comparison, activate the DVC environment and run the following commands in a clean clone of the exercise workspace.
+
+```powershell
+$url = Read-Host "DVC remote URI"
+dvc remote add --local -d upstream $url
+dvc pull
+dvc status
+```
+
+Confirm that DVC reports a clean snapshot. Compare the recovered manifest, metrics, and bundle with the corresponding run artifacts. The standalone workspace uses `raw/`, while the notebook workspace uses `data/raw/`. Keep both separate from the integrated workspace.

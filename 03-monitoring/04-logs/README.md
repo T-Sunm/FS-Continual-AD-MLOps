@@ -2,6 +2,8 @@
 
 Extend the monitoring stack with Grafana Loki so every successful prediction emits a structured JSON log event correlated by `request_id`, `run_id`, and `data_id`.
 
+![Structured prediction logs shipped to Loki](assets/pipeline.png)
+
 ## Prerequisites
 
 - Complete the [monitoring environment installation](../../README.md#installation).

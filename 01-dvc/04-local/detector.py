@@ -1,12 +1,6 @@
-from PIL import Image
-import numpy as np
+"""Compatibility entry point for the workshop."""
+import sys
+from pathlib import Path
 
-
-def features(image):
-    gray = image.convert("L").resize((16, 16), Image.Resampling.BILINEAR)
-    return np.asarray(gray, dtype=float).flatten() / 255
-
-
-def predict(image, center):
-    x = features(image)
-    return {"brightness": float(x.mean()), "score": float(np.mean(np.abs(x - center)))}
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from shared.detector import features, predict
