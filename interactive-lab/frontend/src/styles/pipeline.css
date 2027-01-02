@@ -1,0 +1,167 @@
+.pipeline {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: var(--lab-surface-lab);
+}
+.rig {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  container-type: size;
+}
+.rig-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+.rig-size {
+  display: grid;
+  place-items: center;
+  min-width: min(610px, 100cqw);
+  min-height: 440px;
+  margin: auto;
+  container-type: size;
+}
+.rig-map {
+  position: relative;
+  width: min(96cqw, 140cqh);
+  aspect-ratio: 1000/620;
+  container-type: inline-size;
+}
+.rig-size.portrait {
+  min-height: 545px;
+  min-width: min(315px, 100cqw);
+}
+.portrait .rig-map {
+  aspect-ratio: 550/960;
+  width: min(96cqw, 56cqh);
+}
+.portrait .machine { width: 39.27%; }
+.rig-map > svg {
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+.track-edge { stroke: #94ac9e; stroke-width: 14; }
+.track { stroke: #c2dcca; stroke-width: 14; }
+.direction {
+  stroke: var(--lab-material-forest);
+  stroke-width: 3;
+  stroke-dasharray: 1 5;
+}
+.lit .track { stroke: var(--lab-material-mint); }
+.lit .direction { stroke-width: 5; }
+.pending-track {
+  stroke: var(--lab-material-sage);
+  stroke-width: 5;
+  stroke-dasharray: 7 10;
+}
+.lit .pending-track { stroke: var(--lab-resource-selected); }
+.machine,.machine:hover {
+  position: absolute;
+  width: 21.6%;
+  aspect-ratio: 216/226;
+  transform: translate(-50%, -69.91%);
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+}
+.machine > svg:first-child {
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.machine span {
+  position: absolute;
+  top: 94%;
+  font: var(--lab-type-label);
+  font-size: clamp(12px, 1.48cqw, 16px);
+  padding: 2px 8px;
+  border-radius: var(--lab-radius-md);
+  white-space: nowrap;
+  background: var(--lab-surface-lab);
+}
+.machine-body,.moving-part,.lamp,.plinth {
+  transition: transform var(--lab-duration-standard), filter var(--lab-duration-standard), stroke var(--lab-duration-fast);
+}
+.machine:is(:hover,:focus-visible,[aria-pressed=true]) .machine-body {
+  transform: translateY(-6px);
+}
+.machine:is(:hover,:focus-visible,[aria-pressed=true]) .moving-part {
+  transform: translateY(-7px);
+}
+.machine:is(:hover,:focus-visible,[aria-pressed=true]) .lamp {
+  filter: brightness(1.35) drop-shadow(0 0 4px var(--lab-material-mint));
+}
+.machine:is(:hover,:focus-visible) .plinth {
+  stroke: var(--lab-active);
+  stroke-width: 3;
+}
+.machine[aria-pressed=true] .plinth {
+  stroke: var(--lab-resource-selected);
+  stroke-width: 4;
+}
+.machine[aria-pressed=true] span {
+  color: var(--lab-resource-selected);
+  background: var(--lab-resource-selected-bg);
+}
+.first-click {
+  position: absolute;
+  right: 6%;
+  bottom: 16%;
+  color: var(--lab-green-900);
+  fill: white;
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 2px 2px #163f2533);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .first-click { animation: point-node 850ms ease-in-out 2; }
+  @keyframes point-node { 50% { transform: translate(-5px,-6px); } }
+}
+.pipeline-tip {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  background: var(--lab-surface);
+  box-shadow: var(--lab-shadow-popover);
+  border-radius: var(--lab-radius-md);
+  padding-left: 12px;
+  color: var(--lab-text-secondary);
+  font: var(--lab-type-body-small);
+}
+.inspector {
+  width: 304px;
+  padding: 20px;
+  overflow: auto;
+  border-left: 1px solid var(--lab-border);
+  background: var(--lab-surface-panel);
+  font: var(--lab-type-body-small);
+}
+.inspector p { margin-top: 12px; color: var(--lab-text-secondary); }
+.inspector h3,.inspector ol,.inspector ul {
+  border-top: 1px solid var(--lab-divider);
+  padding-top: 18px;
+  margin-top: 20px;
+}
+.inspector ol { list-style: decimal inside; }
+.inspector li { margin-bottom: 10px; }
+.inspector ul { font: var(--lab-type-code); }
+@media (min-width:1024px) and (max-width:1320px) {
+  main:has(.inspector) > aside { display: none; }
+  main:has(.inspector) .compact-back { display: flex; }
+}
+@media (max-width:970px) {
+  .inspector { position: absolute; inset: 0; width: 100%; z-index: 1; }
+  .rig:has(+ .inspector) { visibility: hidden; }
+}
+@container (width < 610px) {
+  .pipeline-tip { top: 10px; bottom: auto; left: 10px; font: var(--lab-type-caption); }
+  .rig-scroll { inset: 0 0 60px; }
+  .rig:has(.pipeline-tip) .rig-scroll { top: 48px; }
+  .rig .zoom { bottom: 12px; }
+}

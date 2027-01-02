@@ -1,0 +1,152 @@
+.editors {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 310px;
+}
+.editor + .editor {
+  border-left: 1px solid var(--lab-border);
+}
+.editor svg,
+.attachment svg,
+.explorer svg {
+  width: 18px;
+}
+.run,
+.tabs,
+.editor-actions {
+  padding: 8px 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--lab-divider);
+}
+.run .chosen {
+  margin: 0;
+  font: var(--lab-type-caption);
+  padding: 4px 8px;
+}
+.run button:first-child {
+  font: var(--lab-type-code);
+  color: var(--lab-link);
+}
+.tabs {
+  gap: 0;
+  background: var(--lab-surface-panel);
+  padding: 0;
+}
+.tabs button {
+  padding: 0 12px;
+  height: 42px;
+  border-radius: 0;
+  font: var(--lab-type-code);
+  font-size: 13px;
+}
+.tabs [aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--lab-active);
+  color: var(--lab-active);
+  background: var(--lab-surface);
+}
+.source {
+  flex: 1;
+  padding: 20px 0;
+  overflow: auto;
+  counter-reset: line;
+}
+.source code {
+  display: block;
+  white-space: pre;
+  line-height: 2.1;
+}
+.source code:before {
+  counter-increment: line;
+  content: counter(line);
+  color: var(--lab-text-muted);
+  display: inline-block;
+  width: 44px;
+  text-align: center;
+  margin-right: 14px;
+  border-right: 1px solid var(--lab-divider);
+}
+.source span {
+  color: var(--lab-green-800);
+}
+.source b {
+  color: var(--lab-pink-800);
+  font-weight: 400;
+}
+.source .evidence {
+  background: var(--lab-warning-bg);
+  box-shadow: inset 3px 0 var(--lab-warning);
+}
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--lab-divider);
+  padding: 14px;
+}
+.explorer {
+  overflow: auto;
+  padding: 20px;
+}
+.explorer h2 {
+  margin: 0 32px 16px 0;
+}
+.explorer summary {
+  padding: 10px;
+}
+.explorer button:not(.close) {
+  padding-left: 24px;
+  width: 100%;
+  justify-content: start;
+  font: var(--lab-type-code);
+}
+.explorer summary:hover {
+  background: var(--lab-active-bg);
+}
+.attachment {
+  color: var(--lab-attachment);
+  font-size: 14px;
+}
+.scroll section > button,
+.scroll section label {
+  margin-top: 12px;
+  display: flex;
+}
+.scroll section label {
+  flex-direction: column;
+}
+.scroll .warn {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .editors {
+    flex-direction: column;
+  }
+  .editor {
+    min-height: 320px;
+    min-width: 0;
+  }
+  .toolbar {
+    height: auto;
+  }
+}
+.dock:has(.drawer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dock .drawer {
+  color: var(--lab-link);
+}
+.scroll .warn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.toolbar {
+  flex-shrink: 0;
+}

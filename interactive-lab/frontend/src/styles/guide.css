@@ -1,0 +1,162 @@
+header .progress {
+  grid-column: -2;
+  grid-row: 1;
+  white-space: nowrap;
+}
+.intro {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.intro h1 {
+  font: var(--lab-type-display);
+  margin: auto 0 4px;
+}
+.intro p,
+.guide-help p {
+  margin: 0;
+  color: var(--lab-text-secondary);
+}
+.intro strong {
+  color: var(--lab-text);
+}
+.project-path {
+  color: var(--lab-link);
+  font: var(--lab-type-code);
+  margin: 4px 0;
+}
+.intro .primary {
+  margin: 8px 0 auto;
+}
+.intro i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lab-unread);
+  box-shadow: 0 0 0 2px var(--lab-surface);
+  margin-right: 4px;
+}
+.guide-help {
+  display: grid;
+  gap: 14px;
+  max-height: 90dvh;
+  overflow: auto;
+  font: var(--lab-type-body-small);
+}
+.guide-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--lab-green-50);
+  padding: 4px 12px;
+  font: var(--lab-type-body-small);
+  border-bottom: 1px solid var(--lab-divider);
+}
+.guide-tip span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-tip svg {
+  flex: none;
+  color: var(--lab-link);
+}
+.guide-tip-desk {
+  position: absolute;
+  z-index: 3;
+  left: var(--tip-left);
+  top: var(--tip-y);
+  transform: translateY(-100%);
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius-popover);
+  box-shadow: var(--lab-shadow-popover);
+  color: var(--lab-link);
+  width: min(280px, calc(100% - 24px));
+  padding: 8px 10px;
+}
+.guide-tip-desk span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-tip-desk .guide-copy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.guide-tip-desk code {
+  white-space: nowrap;
+}
+.guide-hand {
+  position: absolute;
+  left: var(--hand-left);
+  bottom: -35px;
+  filter: drop-shadow(0 2px 2px rgb(18 60 49 / 20%));
+  pointer-events: none;
+  animation: guide-hand-arrives 700ms 180ms cubic-bezier(0.2, 0.75, 0.25, 1)
+    both;
+}
+@keyframes guide-hand-arrives {
+  0% {
+    opacity: 0;
+    transform: translate(-13px, -20px) scale(0.82);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(2px, 21px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 17px) scale(1);
+  }
+}
+.guide-tip-desk > button {
+  align-self: flex-start;
+  min-width: 32px;
+  min-height: 32px;
+  margin-left: 4px;
+  color: var(--lab-text-secondary);
+}
+@media (max-width: 700px) {
+  header:has(nav[hidden]) {
+    grid-template-rows: 1fr;
+  }
+  .progress,
+  .brand {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .intro {
+    gap: 12px;
+    font: var(--lab-type-body-small);
+  }
+  .intro h1 {
+    font: var(--lab-type-h1);
+  }
+  .guide-tip {
+    padding: 2px 6px;
+    gap: 2px;
+    font: var(--lab-type-caption);
+  }
+  .guide-tip-desk {
+    font-size: 13px;
+  }
+}
+@media (min-width: 701px) and (max-height: 600px),
+  (min-width: 701px) and (max-width: 1023px) {
+  .guide-tip-desk {
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-hand {
+    animation: none;
+    transform: translateY(17px);
+  }
+}

@@ -1,0 +1,17 @@
+{
+    admin off
+    auto_https off
+}
+:{$LAB_PORT:15350} {
+    bind {$LAB_BIND:127.0.0.1}
+    handle /tools/mlflow/* {
+        reverse_proxy {$TRACKING_HOST:127.0.0.1:15351}
+    }
+    handle /api/* {
+        reverse_proxy {$API_HOST:127.0.0.1:15352}
+    }
+    handle {
+        root * frontend
+        file_server
+    }
+}

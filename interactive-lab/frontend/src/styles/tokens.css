@@ -1,0 +1,179 @@
+/* Interactive Lab · A + D · light theme */
+:root {
+  /* Palette */
+  --lab-green-50: #F2FAF5;
+  --lab-green-100: #E6F5EC;
+  --lab-green-200: #C8EBD6;
+  --lab-green-300: #96D8B2;
+  --lab-green-400: #53BD83;
+  --lab-green-500: #20A365;
+  --lab-green-600: #128653;
+  --lab-green-700: #146B49;
+  --lab-green-800: #10543A;
+  --lab-green-900: #103F2E;
+  --lab-green-950: #0B2B20;
+  --lab-pink-50: #FFF5F9;
+  --lab-pink-100: #FCE8F1;
+  --lab-pink-200: #F9D2E4;
+  --lab-pink-300: #F4A8CB;
+  --lab-pink-400: #E977AA;
+  --lab-pink-500: #D94C8C;
+  --lab-pink-600: #C42D73;
+  --lab-pink-700: #AF2363;
+  --lab-pink-800: #8F1D50;
+  --lab-pink-900: #711D43;
+
+  /* Semantic roles */
+  --lab-canvas: #F7F9F8;
+  --lab-surface: #FFFFFF;
+  --lab-surface-lab: #FCFAF6;
+  --lab-surface-panel: #FAFCFB;
+  --lab-surface-subtle: #F1F5F3;
+  --lab-divider: #E1E8E4;
+  --lab-border: #CDD9D2;
+  --lab-border-control: #788B81;
+  --lab-text: #192C23;
+  --lab-text-secondary: #47574F;
+  --lab-text-muted: #59695F;
+  --lab-action-primary: var(--lab-green-700);
+  --lab-action-hover: var(--lab-green-800);
+  --lab-action-pressed: var(--lab-green-900);
+  --lab-on-action: var(--lab-surface);
+  --lab-link: var(--lab-green-700);
+  --lab-focus: var(--lab-green-700);
+  --lab-focus-gap: var(--lab-surface);
+  --lab-active: var(--lab-green-700);
+  --lab-active-bg: var(--lab-green-100);
+  --lab-resource-selected: var(--lab-pink-700);
+  --lab-resource-selected-bg: var(--lab-pink-100);
+  --lab-attachment: var(--lab-pink-700);
+  --lab-unread: var(--lab-pink-600);
+  --lab-submitted: #315F83;
+  --lab-submitted-bg: #EEF5FC;
+  --lab-success: #16743B;
+  --lab-success-bg: #ECFDF3;
+  --lab-warning: #A65308;
+  --lab-warning-bg: #FFF7E5;
+  --lab-danger: #B42318;
+  --lab-danger-bg: #FEF3F2;
+  --lab-pin: #915000;
+  --lab-disabled: #47574F;
+  --lab-disabled-bg: #DCE3DF;
+  --lab-illustration-green: var(--lab-green-500);
+  --lab-illustration-pink: var(--lab-pink-500);
+
+  /* Typography */
+  --lab-font-ui: "Be Vietnam Pro", system-ui, sans-serif;
+  --lab-font-mono: "JetBrains Mono", Consolas, monospace;
+  --lab-type-display: 700 1.75rem/2.25rem var(--lab-font-ui);
+  --lab-type-h1: 700 1.5rem/2rem var(--lab-font-ui);
+  --lab-type-h2: 600 1.25rem/1.75rem var(--lab-font-ui);
+  --lab-type-h3: 600 1rem/1.5rem var(--lab-font-ui);
+  --lab-type-body: 400 1rem/1.625rem var(--lab-font-ui);
+  --lab-type-body-small: 400 0.875rem/1.375rem var(--lab-font-ui);
+  --lab-type-label: 500 0.875rem/1.25rem var(--lab-font-ui);
+  --lab-type-button: 600 0.9375rem/1.375rem var(--lab-font-ui);
+  --lab-type-table: 400 0.875rem/1.25rem var(--lab-font-ui);
+  --lab-type-caption: 400 0.8125rem/1.125rem var(--lab-font-ui);
+  --lab-type-code: 400 0.9375rem/1.5rem var(--lab-font-mono);
+  --lab-type-terminal: 400 0.875rem/1.375rem var(--lab-font-mono);
+
+  /* Khoảng cách */
+  --lab-space-1: 4px;
+  --lab-space-2: 8px;
+  --lab-space-3: 12px;
+  --lab-space-4: 16px;
+  --lab-space-5: 20px;
+  --lab-space-6: 24px;
+  --lab-space-8: 32px;
+  --lab-space-10: 40px;
+  --lab-space-12: 48px;
+  --lab-space-16: 64px;
+
+  /* Mật độ */
+  --lab-density-comfortable-section: var(--lab-space-8);
+  --lab-density-comfortable-gap: var(--lab-space-4);
+  --lab-density-comfortable-padding: var(--lab-space-6);
+  --lab-density-comfortable-row: var(--lab-space-12);
+  --lab-density-standard-section: var(--lab-space-6);
+  --lab-density-standard-gap: var(--lab-space-3);
+  --lab-density-standard-padding: var(--lab-space-5);
+  --lab-density-standard-row: var(--lab-space-10);
+  --lab-density-compact-section: var(--lab-space-4);
+  --lab-density-compact-gap: var(--lab-space-2);
+  --lab-density-compact-padding: var(--lab-space-3);
+  --lab-density-compact-row: var(--lab-space-8);
+
+  /* Bố cục */
+  --lab-header-height: 56px;
+  --lab-brief-width: 380px;
+  --lab-brief-min: 340px;
+  --lab-brief-max: 420px;
+  --lab-mission-width: 328px;
+  --lab-mission-min: 300px;
+  --lab-mission-max: 380px;
+  --lab-mission-rail: 48px;
+  --lab-explorer-width: 256px;
+  --lab-explorer-min: 220px;
+  --lab-explorer-max: 320px;
+  --lab-toolbar-height: 52px;
+  --lab-resource-height: 48px;
+  --lab-tab-height: 40px;
+  --lab-dock-height: 44px;
+  --lab-terminal-height: 220px;
+
+  /* Viền, góc và bóng */
+  --lab-radius-panel: 0px;
+  --lab-radius-sm: 6px;
+  --lab-radius-md: 8px;
+  --lab-radius-popover: 12px;
+  --lab-radius-dialog: 16px;
+  --lab-border-width: 1px;
+  --lab-indicator-width: 3px;
+  --lab-focus-width: 2px;
+  --lab-focus-offset: 2px;
+  --lab-radius-avatar: 50%;
+  --lab-shadow-flat: none;
+  --lab-shadow-popover: 0 4px 12px rgb(25 44 35 / 8%);
+  --lab-shadow-dialog: 0 12px 32px rgb(25 44 35 / 14%);
+
+  /* Biểu tượng */
+  --lab-icon-xs: 14px;
+  --lab-icon-sm: 16px;
+  --lab-icon-md: 18px;
+  --lab-icon-lg: 20px;
+  --lab-icon-xl: 24px;
+  --lab-icon-empty: 32px;
+  --lab-touch-target: 44px;
+  --lab-icon-stroke: 1.75;
+  --lab-icon-stroke-strong: 2;
+
+  /* Chuyển động */
+  --lab-duration-instant: 80ms;
+  --lab-duration-fast: 120ms;
+  --lab-duration-standard: 180ms;
+  --lab-duration-moderate: 240ms;
+  --lab-duration-slow: 320ms;
+  --lab-duration-scene: 480ms;
+
+  /* Vật liệu miniature */
+  --lab-material-maple: #EAC79F;
+  --lab-material-ivory: #F5EDDE;
+  --lab-material-forest: #237955;
+  --lab-material-mint: #A9DFC3;
+  --lab-material-berry: var(--lab-illustration-pink);
+  --lab-material-blush: var(--lab-pink-300);
+  --lab-material-sage: #A8BAB0;
+  --lab-material-honey: #E9AC4B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lab-duration-instant: 0ms;
+    --lab-duration-fast: 0ms;
+    --lab-duration-standard: 0ms;
+    --lab-duration-moderate: 0ms;
+    --lab-duration-slow: 0ms;
+    --lab-duration-scene: 0ms;
+  }
+}
